@@ -159,3 +159,40 @@ a {
 }
 
 #curtain-btn { padding: 10px 24px; font-size: 16px; cursor: pointer; }
+
+#stage .ai-box {
+  position: absolute;
+  top: 73%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  margin: 0;
+  z-index: -10;   /* above the curtain images */
+}
+
+.ai-box {
+  margin: 24px auto; 
+  min-height: 15vw;         /* auto left/right = horizontally centered */
+  padding: 20px 24px;
+  background: #f7f9fa;
+  border: 1px solid #c5ced6;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+.ai-name {
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  color: #5d6b78;
+  margin-bottom: 8px;
+}
+
+.ai-text {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+.ai-box.error .ai-text { color: #b23a48; }
+.ai-box.loading .ai-text { color: #5d6b78; font-style: italic; }

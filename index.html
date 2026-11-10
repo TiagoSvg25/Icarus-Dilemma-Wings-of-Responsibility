@@ -3,6 +3,8 @@
     <head>
         <title>Icarus Dilemma: Wings of Responsibility</title>
         <link rel="stylesheet" href="blog.css">
+        <script src="model.js" defer></script>
+        <script src="game.js" defer></script>
     </head>
     <body>
         <h1>Icarus Dilemma: Wings of Responsibility</h1>
@@ -119,6 +121,8 @@
                 <em>"[One sentence, measurable. Example: Reduce crime to zero.]"</em>
             </p>
         </section>
+
+
         <section class="game">
             <div id="stage">
                 <div id="stage"></div>
@@ -126,12 +130,21 @@
                 <img id="curtain-left" src="assets/Curtain Left.png" alt="">
                 <img id="curtain-right" src="assets/Curtain Right.png" alt="">
                 <img id="valance" src="assets/TopCurtain.png" alt="">
-                <img id="stage-top" src="assets/WoodFrame.png" alt="">
+                <img id="stage-top" src="assets/WoodFrame.png" alt="">  
                 
+                
+                <div id="ai-box" class="ai-box" aria-live="polite" hidden>
+                    <div class="ai-name">ICARUS</div>
+                    <p id="ai-text" class="ai-text"></p>
+                </div>
             </div>
-            
             <button id="curtain-btn">Start Experience</button>
         </section>
+
+        <input id="key" type="password" placeholder="Paste your Gemini API key">
+        <button id="go">Test</button>
+        <pre id="out"></pre>
+
     </body>
     <section class="results" id="result">
         <h2>Results: [Personality of Icarus]</h2>
