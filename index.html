@@ -133,15 +133,25 @@
                 <img id="stage-top" src="assets/WoodFrame.png" alt="">  
                 
                 
-                <div id="ai-box" class="ai-box" aria-live="polite" hidden>
-                    <div class="ai-name">ICARUS</div>
-                    <p id="ai-text" class="ai-text"></p>
-                </div>
+
             </div>
             <button id="curtain-btn">Start Experience</button>
+        </section> 
+        <section id="gameplay">
+            <div id="ai-box" class="ai-box" aria-live="polite" hidden>
+                <div class="ai-name">ICARUS</div>
+                <p id="ai-text" class="ai-text"></p>
+            </div>
+
+            <div id="decisions" hidden>
+                <h3 class="decisionTitle"> Decide action: </h3>
+                <button type="button" id="option1" class="decision" disabled><span class="decision_text"></span></button>
+                <button type="button" id="option2" class="decision" disabled><span class="decision_text"></span></button>
+                <button type="button" id="option3" class="decision" disabled><span class="decision_text"></span></button>
+            </div>
         </section>
 
-        <input id="key" type="password" placeholder="Paste your Gemini API key">
+        <input id="key" type="password" placeholder="Paste your Gemini API key" >
         <button id="go">Test</button>
         <pre id="out"></pre>
 

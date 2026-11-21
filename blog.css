@@ -170,6 +170,11 @@ a {
   z-index: -10;   /* above the curtain images */
 }
 
+#gameplay{
+    max-width: 80%;
+    margin: auto;
+}
+
 .ai-box {
   margin: 24px auto; 
   min-height: 15vw;         /* auto left/right = horizontally centered */
@@ -179,6 +184,64 @@ a {
   border-radius: 8px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
   text-align: center;
+}
+
+/* ---------- Decision buttons ---------- */
+#decisions {
+  display: flex;
+  flex-direction: column;
+  max-width: 70%;
+  gap: 25px;
+  margin: 16px auto;
+  padding: 0 12px;
+}
+
+.decisionTitle {
+  max-width: 900px;
+  margin: 24px auto 0;
+  padding: 0 12px;
+  font-size: 1.1rem;
+  text-align: center;      /* or left, to line up with the buttons */
+}
+
+#decisions[hidden] { display: none; }   /* display:flex would otherwise override hidden */
+
+#decisions button {
+  flex: 1;
+  padding: 16px 18px;
+  background: #f7f9fa;
+  color: #1c2733;
+  border: 1px solid #c5ced6;
+  border-radius: 8px;
+box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  font: inherit;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+#decisions button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #2f5d8a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+#decisions button:focus-visible {
+  outline: 3px solid #8fb3d9;
+  outline-offset: 2px;
+}
+
+#decisions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.decision_text { display: block; }
+
+/* stack the buttons on narrow screens */
+@media (max-width: 640px) {
+  #decisions { flex-direction: column; }
 }
 
 .ai-name {
