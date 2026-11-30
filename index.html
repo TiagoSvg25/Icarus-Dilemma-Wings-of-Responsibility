@@ -126,14 +126,26 @@
         <section class="game">
             <div id="stage">
                 <div id="stage"></div>
-
-                <img id="curtain-left" src="assets/Curtain Left.png" alt="">
-                <img id="curtain-right" src="assets/Curtain Right.png" alt="">
-                <img id="valance" src="assets/TopCurtain.png" alt="">
-                <img id="stage-top" src="assets/WoodFrame.png" alt="">  
                 
-                
+                    <div id="scene">
+                        <div id="city">
+                            <img class="layer" src="assets/city/sky.png" alt="">
+                            <img class="layer" src="assets/city/sun.png" alt="">
+                            <div id="back_layer"></div>
+                            <div id="middle_layer"></div>
+                            <div id="front_layer"></div>
+                            <img class="layer" src="assets/city/platform.png" alt="">
+                            
+                        </div>
 
+                        <!--<img src="assets/City.png" alt="Paper-cut city skyline"> -->
+
+                    </div>
+                <img id="curtain-left" src="assets/stageAssets/Curtain Left.png" alt="">
+                <img id="curtain-right" src="assets/stageAssets/Curtain Right.png" alt="">
+                <img id="valance" src="assets/stageAssets/TopCurtain.png" alt="">
+                <img id="stage-top" src="assets/stageAssets/WoodFrame.png" alt="">  
+                
             </div>
             <button id="curtain-btn">Start Experience</button>
         </section> 
@@ -196,11 +208,13 @@
         const btn = document.getElementById("curtain-btn");
 
         btn.onclick = () => {
-            const alvo = aberta ? 1 : 0.12;
+            const alvo = aberta ? 1 : 0.3;
             gsap.to("#curtain-left",  { scaleX: alvo, transformOrigin: "left center",  duration: 2, ease: "power2.inOut" });
             gsap.to("#curtain-right", { scaleX: alvo, transformOrigin: "right center", duration: 2, ease: "power2.inOut" });
             aberta = !aberta;
             btn.textContent = aberta ? "Close" : "Open";
         };
     </script>
+    <script src="cityBuilding.js"></script>
 </html>
+
