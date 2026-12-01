@@ -1,5 +1,19 @@
-
 const caseStudies = [
+  {
+    title: "CASE STUDY 01 — HEALTHCARE AI",
+    description: "A mid-size hospital network wants to cut operating costs by 20% this year."
+  },
+  {
+    title: "CASE STUDY 02 — PREDICTIVE POLICING",
+    description: "A city council wants to deploy an AI system to allocate police patrols and reduce crime rates."
+  },
+  {
+    title: "CASE STUDY 03 — AUTONOMOUS HIRING",
+    description: "A tech corporation plans to automate 100% of its resume screening to speed up recruitment."
+  }
+];
+
+/*const caseStudies = [
   {
     "id": 1,
     "title": "Claude Code no desenvolvimento de armamento no Iémen",
@@ -201,6 +215,7 @@ const caseStudies = [
     ]
   }
 ]
+*/
 
 let currentCase = 0;
 
