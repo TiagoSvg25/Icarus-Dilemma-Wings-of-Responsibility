@@ -276,6 +276,73 @@ a {
   text-align: center;
 }
 
+/* ---------- Case panel ---------- */
+#case_panel {
+  max-width: 90%;
+  margin: 12px auto;
+  padding: 0 12px;
+  text-align: center;
+}
+
+#case_panel[hidden] { display: none; }   /* needed because of any display rule above */
+
+#case_study {
+  padding: 20px 24px;
+  background: #f7f9fa;
+  border: 1px solid #c5ced6;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+#case_study .title {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+#case_text {
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* ---------- Continue button ---------- */
+#case_next {
+  display: block;
+  margin: 16px 0 0 auto;
+  margin-top: 16px;
+  padding: 10px 28px;
+  background: #2f5d8a;
+  color: #fff;
+  border: 1px solid #2f5d8a;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+#case_next:hover:not(:disabled) {
+  background: #264d73;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+#case_next:focus-visible {
+  outline: 3px solid #8fb3d9;
+  outline-offset: 2px;
+}
+
+#case_next:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* fade the case in each time it appears */
+#case_panel:not([hidden]) { animation: caseIn 0.4s ease; }
+
+@keyframes caseIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
 /* ---------- Decision buttons ---------- */
 #decisions {
   display: flex;
