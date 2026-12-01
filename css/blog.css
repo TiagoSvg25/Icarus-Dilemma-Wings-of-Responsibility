@@ -184,6 +184,7 @@ a {
   transform: translateX(-50%);
   width: 85%;                 
   aspect-ratio: 2250 / 1484;
+  display: none;
 }
 
 #city .layer {
@@ -224,6 +225,7 @@ a {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  display: none;
 }
 
 .citizen {

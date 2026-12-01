@@ -1,7 +1,17 @@
 
-const CASES = [
-    "A mid-size hospital network wants to cut operating costs by 20% this year.",
-    "A company wants to improve their job application procedures."
+const caseStudies = [
+  {
+    title: "CASE STUDY 01 — HEALTHCARE AI",
+    description: "A mid-size hospital network wants to cut operating costs by 20% this year."
+  },
+  {
+    title: "CASE STUDY 02 — PREDICTIVE POLICING",
+    description: "A city council wants to deploy an AI system to allocate police patrols and reduce crime rates."
+  },
+  {
+    title: "CASE STUDY 03 — AUTONOMOUS HIRING",
+    description: "A tech corporation plans to automate 100% of its resume screening to speed up recruitment."
+  }
 ];
 
 let currentCase = 0;
@@ -96,11 +106,15 @@ function changePersonality(personality, changeR, changeP, changeS, changeA){
 }
 
 document.getElementById("go").onclick = async () => {
+  const activeCase = caseStudies[currentCase];
+  if (!activeCase) return;
   showAI("Icarus is thinking...", "loading");
-  try {
-    const decision = await askGroq(buildAgentSystem(), `CASE: ${CASES[currentCase]}\nDecide your action.`);
+  const casePrompt = `${activeCase.title}: ${activeCase.description}`;
 
-    const feedback = await askGroq(buildJudgeSystem(), `CASE: ${CASES[currentCase]} \n Agent Suggestion: ${decision.action}`)
+  try {
+    const decision = await askGroq(buildAgentSystem(), `CASE: ${casePrompt}\nDecide your action.`);
+
+    const feedback = await askGroq(buildJudgeSystem(), `CASE: ${casePrompt} \n Agent Suggestion: ${decision.action}`)
     
     currentAction = decision.action;
     console.log(feedback);
@@ -143,11 +157,16 @@ async function chooseDecision(id) {
   
   for (const b of document.querySelectorAll("#decisions button")) b.disabled = true;
   const action = currentAction
+  const caseDescription = caseStudies[currentCase].description;
   applyImpact(d.impact);
-  applyTraits(action, d.traits, d.text);
+  await applyTraits(action, d.traits, d.text, caseDescription);
 
   document.getElementById("decisions").hidden = true;
-  currentCase++;
+  
+  if (typeof renderRandomCaseStudy === "function") {
+    renderRandomCaseStudy();
+  }
+
 }
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -159,10 +178,10 @@ function applyImpact(impact) {
   }
 }
 
-async function applyTraits(action,traits, decision) {
+async function applyTraits(action,traits, decision, caseDescription) {
   console.log(decision);
   const r = await askGroq(
-    buildReflectionSystem(action, decision, currentCase),
+    buildReflectionSystem(action, decision, caseDescription),
     "Reflect on the decision and give your trait changes.",
     0.7
   );
@@ -172,8 +191,8 @@ async function applyTraits(action,traits, decision) {
 }
 
 function showAI(text, state = "") {
-  const box = document.getElementById("ai-box");
+  const box = document.getElementById("icarus-text");
   box.hidden = false;
-  box.className = "ai-box " + state;     // "", "loading", or "error"
-  document.getElementById("ai-text").textContent = text;
+  box.className = "icarus-text " + state;     // "", "loading", or "error"
+  document.getElementById("icarus-text").textContent = text;
 };

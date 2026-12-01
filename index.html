@@ -2,9 +2,12 @@
 <html>
     <head>
         <title>Icarus Dilemma: Wings of Responsibility</title>
-        <link rel="stylesheet" href="blog.css">
-        <script src="model.js" defer></script>
-        <script src="game.js" defer></script>
+        <link rel="stylesheet" href="css/blog.css">
+        <link rel="stylesheet" href="css/caseStudy.css">
+        <script src="js/model.js" defer></script>
+        <script src="js/game.js" defer></script>
+        <script src="js/cityBuilding.js" defer></script>
+        <script src="js/caseStudyPanel.js" defer></script>
     </head>
     <body>
         <h1>Icarus Dilemma: Wings of Responsibility</h1>
@@ -123,20 +126,118 @@
         </section>
         <section class="game">
             <div id="stage">
-                <div id="stage"></div>
                 
-                    <div id="scene">
-                        <div id="city">
-                            <img class="layer" src="assets/city/sky.png" alt="">
-                            <img class="layer" src="assets/city/sun.png" alt="">
-                            <div id="back_layer"></div>
-                            <div id="middle_layer"></div>
-                            <div id="front_layer"></div>
-                            <img class="layer" src="assets/city/platform.png" alt="">
+                <div id="scene">
+                    <div id="city">
+                        <img class="layer" src="assets/city/sky.png" alt="">
+                        <img class="layer" src="assets/city/sun.png" alt="">
+                        <div id="back_layer"></div>
+                        <div id="middle_layer"></div>
+                        <div id="front_layer"></div>
+                        <img class="layer" src="assets/city/platform.png" alt="">
                             
-                            <div id="crowd"></div>
+                        <div id="crowd"></div>
+                    </div>
+                </div>
+
+                <div id="case-panel">
+                    <!-- Part 1 - Case Study description  -->
+                    <div id="case-story" class="panel-step active">
+                        <span id="case-title"></span>
+                        <p id="case-study"></p> 
+                        <button id="decision-btn" class="primary-paper-btn">
+                            <img src="assets/icarusIcon.png" class="btn-icon">
+                            Consult Icarus
+                        </button>
+                    </div>
+                    
+                    <!-- Part 2 - Case Study Decision (Icarus Proposals)  -->
+                    <div id="case-decision" class="panel-step">
+                        <div class="decision-layout">
+                            <div class="icarus-section">
+                                <svg class="icarus icarus-figure neutral" width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g class="body">
+                                        <path d="M73.308 211.054C68.1936 219.106 67.024 241.087 63.3664 251.495C56.8008 270.179 46.2347 272.794 35.5285 269.853C27.8813 267.752 23.8689 267.267 22.8359 251.495C21.9232 237.559 30.6597 203.23 37.3657 192.672C42.7022 184.27 45.5552 177.067 52.6602 169.878C64.5874 157.81 81.285 152.133 89.1503 156.752C101.701 164.122 87.603 188.549 73.308 211.054Z" fill="url(#paint0_linear_274_4)"/>
+                                        <path d="M224.776 215.654C230.291 223.458 232.57 245.359 236.749 255.584C244.251 273.939 254.937 276.057 265.483 272.618C273.016 270.162 276.999 269.49 277.234 253.688C277.443 239.725 266.982 205.844 259.751 195.612C253.996 187.47 250.782 180.408 243.322 173.559C230.799 162.063 213.833 157.174 206.209 162.155C194.045 170.104 209.361 193.843 224.776 215.654Z" fill="url(#paint1_linear_274_4)"/>
+                                        <path d="M149.473 139.706C198.722 139.706 237.417 155.735 237.417 184.588C237.417 243.897 200.481 300 149.473 300C98.4657 300 61.5293 243.897 61.5293 184.588C61.5293 155.735 100.225 139.706 149.473 139.706Z" fill="url(#paint2_radial_274_4)"/>
+                                        <path d="M130.355 131.12C147.845 128.87 156.919 128.815 171.65 131.12V151.342C157.611 159.84 148.328 158.858 130.355 151.342V131.12Z" fill="url(#paint3_linear_274_4)"/>
+                                        <path d="M76.6018 248.529H123.782V252.489L79.1181 252.941L76.6018 248.529Z" fill="#D9D9D9"/>
+                                        <path d="M175.997 248.529H221.965L220.048 252.489H175.518L175.757 250.509L175.997 248.529Z" fill="#D9D9D9"/>
+                                        <path d="M120.284 248.529H123.782L123.821 258.088H121.502L120.284 248.529Z" fill="#D9D9D9"/>
+                                        <path d="M121.338 256.448H177.97L177.916 257.353L177.916 258.088L121.502 258.088L121.338 256.448Z" fill="#D9D9D9"/>
+                                        <path d="M174.825 258.088L177.916 258.088L178.207 248.532L175.99 248.567L174.825 258.088Z" fill="#D9D9D9"/>
+                                    </g>
+
+                                    <g class="head">
+                                        <path d="M72.2355 73.5294C72.2355 84.9 64.6061 94.1176 55.1946 94.1176C45.7832 94.1176 44.7053 84.9 44.7053 73.5294C44.7053 62.1588 45.7832 52.9412 55.1946 52.9412C64.6061 52.9412 72.2355 62.1588 72.2355 73.5294Z" fill="#D9D9D9"/>
+                                        <path d="M226.711 73.5294C226.711 62.1588 234.34 52.9412 243.752 52.9412C253.163 52.9412 254.241 62.1588 254.241 73.5294C254.241 84.9 253.163 94.1176 243.752 94.1176C234.34 94.1176 226.711 84.9 226.711 73.5294Z" fill="#D9D9D9"/>
+                                        <ellipse cx="152.593" cy="13.2353" rx="31.3539" ry="13.2353" fill="#D9D9D9"/>
+                                        <rect x="56.5899" y="13.2353" width="185.064" height="119.118" rx="29" fill="url(#paint7_linear_274_4)"/>
+                                        <rect x="72.2965" y="42.6471" width="154.475" height="80.8824" rx="15" fill="url(#paint8_radial_274_4)"/>
+                                    </g>
+
+                                    <g class="eyes">
+                                        <path d="M99.8407 78.1706C99.9732 70.8621 105.457 64.7959 113.902 64.9374C122.348 65.0788 125.974 70.8621 125.842 78.1706C125.709 85.4792 122.348 81.2553 113.902 81.1138C105.457 80.9723 99.7083 85.4792 99.8407 78.1706Z" fill="#8CF1FD"/>
+                                        <path d="M170.196 78.1706C170.328 70.8621 175.812 64.7959 184.257 64.9374C192.703 65.0788 196.329 70.8621 196.197 78.1706C196.064 85.4792 192.703 81.2553 184.257 81.1138C175.812 80.9723 170.063 85.4792 170.196 78.1706Z" fill="#8CF1FD"/>
+                                    </g>
+
+                                    <path class="mouth_happy" d="M162.474 103.989C162.474 109.095 158.192 113.235 149.473 113.235C140.755 113.235 136.473 109.095 136.473 103.989C136.473 98.882 140.755 100.136 149.473 100.136C158.192 100.136 162.474 98.882 162.474 103.989Z" fill="#8CF1FD"/>
+                                    <rect class="mouth_neutral" x="123.886" y="102.941" width="52.0016" height="7.35294" fill="#8CF1FD"/>
+                                    <path class="mouth_mad" d="M162.123 109.559C162.123 116.462 156.302 109.559 149.122 109.559C141.942 109.559 136.122 116.462 136.122 109.559C136.122 102.655 141.942 97.0588 149.122 97.0588C156.302 97.0588 162.123 102.655 162.123 109.559Z" fill="#8CF1FD"/>
+
+                                    <defs>
+                                    <linearGradient id="paint0_linear_274_4" x1="91.4866" y1="158.124" x2="27.6485" y2="266.836" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#757575"/>
+                                        <stop offset="0.9999" stop-color="#D3D2D2"/>
+                                    </linearGradient>
+                                    <linearGradient id="paint1_linear_274_4" x1="203.945" y1="163.635" x2="273.023" y2="269.353" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#757575"/>
+                                        <stop offset="1" stop-color="#D3D2D2"/>
+                                    </linearGradient>
+                                    <radialGradient id="paint2_radial_274_4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(149.473 219.853) rotate(90) scale(80.1471 87.9438)">
+                                        <stop offset="1" stop-color="#C9C9C9"/>
+                                    </radialGradient>
+                                    <linearGradient id="paint3_linear_274_4" x1="151.003" y1="131.12" x2="151.003" y2="157.353" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0.134615" stop-color="#737373"/>
+                                        <stop offset="0.875" stop-color="#D9D9D9"/>
+                                    </linearGradient>
+                                    <linearGradient id="paint7_linear_274_4" x1="149.122" y1="13.2353" x2="149.122" y2="132.353" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#C9C9C9"/>
+                                        <stop offset="0.5" stop-color="#D4D4D4"/>
+                                        <stop offset="0.956731" stop-color="#7B7A7A"/>
+                                    </linearGradient>
+                                    <radialGradient id="paint8_radial_274_4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(149.534 83.0882) rotate(90) scale(40.4412 77.2376)">
+                                        <stop stop-color="#2A5A82"/>
+                                        <stop offset="1" stop-color="#0F1E2E"/>
+                                    </radialGradient>
+                                    </defs>
+                                </svg>
+                                <button id="back-btn" class="primary-paper-btn" type="button">
+                                    <svg class="back-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                                        <polyline points="12 19 5 12 12 5"></polyline>
+                                    </svg>
+                                    <span>Back to Case Study</span>
+                                </button>
+                            </div>
+
+                            <div class="decision-content">
+                            <div class="icarus-note">
+                                <span class="icarus-label">Icarus Reasoning</span>
+                                <p id="icarus-text">Awaiting Icarus analysis...</p>
+                            </div>
+
+                            <span class="actions-label">Decide action:</span>
+                            <div id="decisions">
+                                <button type="button" id="option1" class="decision" disabled><span class="decision_text"></span></button>
+                                <button type="button" id="option2" class="decision" disabled><span class="decision_text"></span></button>
+                                <button type="button" id="option3" class="decision" disabled><span class="decision_text"></span></button>
+                            </div>
+                            </div>
                         </div>
                     </div>
+                </div>
+                    
                 <img id="curtain-left" src="assets/stageAssets/Curtain Left.png" alt="">
                 <img id="curtain-right" src="assets/stageAssets/Curtain Right.png" alt="">
                 <img id="valance" src="assets/stageAssets/TopCurtain.png" alt="">
@@ -144,20 +245,6 @@
             </div>
             <button id="curtain-btn">Start Experience</button>
         </section> 
-        <section id="gameplay">
-            <div id="ai-box" class="ai-box" aria-live="polite" hidden>
-                <div class="ai-name">ICARUS</div>
-                <p id="ai-text" class="ai-text"></p>
-            </div>
-
-            <div id="decisions" hidden>
-                <h3 class="decisionTitle"> Decide action: </h3>
-                <button type="button" id="option1" class="decision" disabled><span class="decision_text"></span></button>
-                <button type="button" id="option2" class="decision" disabled><span class="decision_text"></span></button>
-                <button type="button" id="option3" class="decision" disabled><span class="decision_text"></span></button>
-            </div>
-        </section>
-
         <input id="key" type="password" placeholder="Paste your Gemini API key" >
         <button id="go">Test</button>
         <pre id="out"></pre>
@@ -229,17 +316,26 @@
     </footer>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script>
-        let aberta = false;
+        let openCurtain = false;
+        let casePanelShow = false;
         const btn = document.getElementById("curtain-btn");
+        const casePanel = document.getElementById("case-panel");
 
         btn.onclick = () => {
-            const alvo = aberta ? 1 : 0.3;
+            const alvo = openCurtain ? 1 : 0.3;
             gsap.to("#curtain-left",  { scaleX: alvo, transformOrigin: "left center",  duration: 2, ease: "power2.inOut" });
             gsap.to("#curtain-right", { scaleX: alvo, transformOrigin: "right center", duration: 2, ease: "power2.inOut" });
-            aberta = !aberta;
-            btn.textContent = aberta ? "Close" : "Open";
+            openCurtain = !openCurtain;
+            
+            btn.textContent = openCurtain ? "Close" : "Open";
+
+            if(openCurtain){
+                casePanel.classList.add("is-open"); 
+                renderRandomCaseStudy();
+            }
+
+            else casePanel.classList.remove("is-open");
         };
     </script>
-    <script src="cityBuilding.js"></script>
 </html>
 
