@@ -220,6 +220,30 @@ a {
 }
 
 
+#crowd {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.citizen {
+  position: absolute;
+  height: 9.48%;
+  width: auto;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+
+.citizen .head_shape {
+  transition: fill 0.8s;
+}
+
+.citizen .face_happy,
+.citizen .face_sad {
+  display: none;
+}
+
+
 /* ------------------------------------- */
 
 

@@ -84,7 +84,20 @@ const frontBuildings = [
 ]
 
 const buildingElements = {}
+const crowdElement = document.getElementById("crowd")
+const citizenTemplate = document.getElementById("citizen-template")
+const crowdPositions = [20, 50, 80]
+const buildingOffsetY = 8;
 
+function drawStickmans(crowdPositions){
+    crowdPositions.forEach( position => {
+        const citizen = citizenTemplate.content.firstElementChild.cloneNode(true);
+        citizen.style.left = position + "%";
+        citizen.style.bottom = "2%";
+        crowdElement.appendChild(citizen);
+    })
+}
+    
 
 function buildingLayer(buildingList, containerId){
     const layerContainer = document.getElementById(containerId)
@@ -95,7 +108,7 @@ function buildingLayer(buildingList, containerId){
         buildingImg.src = building.src;
         buildingImg.alt = "";
         buildingImg.style.left   = (building.x / frameWidth  * 100) + "%";
-        buildingImg.style.top    = (building.y / frameHeight * 100) + "%";
+        buildingImg.style.top    = ((building.y + buildingOffsetY) / frameHeight * 100) + "%";
         buildingImg.style.width  = (building.w / frameWidth  * 100) + "%";
         buildingImg.style.height = (building.h / frameHeight * 100) + "%";
         layerContainer.appendChild(buildingImg);
@@ -111,4 +124,4 @@ function showBuildings(id, visibility){
 buildingLayer(backBuildings, "back_layer");
 buildingLayer(middleBuildings, "middle_layer")
 buildingLayer(frontBuildings, "front_layer")
-
+drawStickmans(crowdPositions)

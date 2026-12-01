@@ -121,8 +121,6 @@
                 <em>"[One sentence, measurable. Example: Reduce crime to zero.]"</em>
             </p>
         </section>
-
-
         <section class="game">
             <div id="stage">
                 <div id="stage"></div>
@@ -136,16 +134,13 @@
                             <div id="front_layer"></div>
                             <img class="layer" src="assets/city/platform.png" alt="">
                             
+                            <div id="crowd"></div>
                         </div>
-
-                        <!--<img src="assets/City.png" alt="Paper-cut city skyline"> -->
-
                     </div>
                 <img id="curtain-left" src="assets/stageAssets/Curtain Left.png" alt="">
                 <img id="curtain-right" src="assets/stageAssets/Curtain Right.png" alt="">
                 <img id="valance" src="assets/stageAssets/TopCurtain.png" alt="">
-                <img id="stage-top" src="assets/stageAssets/WoodFrame.png" alt="">  
-                
+                <img id="stage-top" src="assets/stageAssets/WoodFrame.png" alt=""> 
             </div>
             <button id="curtain-btn">Start Experience</button>
         </section> 
@@ -181,6 +176,36 @@
             [Final Explication]
         </p>
     </section>
+
+    <template id="citizen-template">
+        <svg class="citizen" viewBox="0 0 121 141" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse class="head_shape" cx="65.2307" cy="25.8343" rx="41.1483" ry="25.3343" fill="white" stroke="#030303"/>
+
+            <g class="body" fill="white">
+            <path d="M59.8689 50.6827C59.8689 50.6827 65.6666 51.6958 69.4896 50.4116V105.839H59.8689V50.6827Z"/>
+            <rect width="8.44049" height="59.0243" transform="matrix(0.941407 0.337274 -0.74098 0.671527 61.5066 98.6468)"/>
+            <rect width="8.44056" height="59.0247" transform="matrix(0.941404 -0.337281 0.740988 0.671519 59.869 101.494)"/>
+            <path d="M40.4645 80.7457C13.9578 96.5217 14.9179 104.22 11.1289 102.153C7.33993 100.086 3.8529 94.1776 30.3595 78.4017C56.8662 62.6257 60.3929 58.6872 64.1819 60.7542C67.9708 62.8212 66.9711 64.9698 40.4645 80.7457Z"/>
+            <path d="M83.5806 79.6573C108.163 94.2898 106.486 101.859 110.411 99.7177C114.336 97.5767 118.33 91.6827 93.747 77.0503C69.1643 62.4178 66.0685 58.6695 62.1435 60.8105C58.2184 62.9515 58.9979 65.0248 83.5806 79.6573Z"/>
+            </g>
+            <g class="face_happy">
+            <path d="M49.7579 30.4578C62.7993 41.8097 70.1142 42.0332 83.1546 30.4578" stroke="black"/>
+            <ellipse cx="49.1452" cy="20.1023" rx="3.24775" ry="2.35228" fill="black"/>
+            <ellipse cx="83.7674" cy="20.1023" rx="3.24775" ry="2.35228" fill="black"/>
+            </g>
+            <g class="face_sad">
+            <path d="M49.7578 38.1382C63.3098 27.7748 70.6546 26.735 83.1545 38.1382" stroke="black"/>
+            <ellipse cx="49.1452" cy="20.1023" rx="3.24775" ry="2.35228" fill="black"/>
+            <ellipse cx="83.7674" cy="20.1023" rx="3.24775" ry="2.35228" fill="black"/>
+            </g>
+            <g class="face_neutral">
+            <ellipse cx="49.1452" cy="20.1023" rx="3.24775" ry="2.35228" fill="black"/>
+            <ellipse cx="83.7674" cy="20.1023" rx="3.24775" ry="2.35228" fill="black"/>
+            <line x1="50.3706" y1="33.5808" x2="83.77" y2="33.5808" stroke="black"/>
+            </g>
+            </g>
+        </svg>
+    </template>
     <footer class="developinfo">
         <section class="acknowledgments">
             <h2 id="greetings">Thank you for playing this blog post!</h2>
