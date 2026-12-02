@@ -35,7 +35,10 @@ function getBacktoCaseStudy(){
 decisionBtn.addEventListener("click", async () => {
     caseStory.classList.remove("active");
     caseDecision.classList.add("active");
-    // call the AI 
+    
+    if (typeof consultIcarus == "function"){
+      consultIcarus();
+    }
 });
 
 

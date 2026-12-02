@@ -1,9 +1,12 @@
-
 const MODEL = "gemini-3.6-flash";
 const GROQ_MODEL = "openai/gpt-oss-120b"; 
+const GROQ_API_KEY = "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";
 
 async function askGroq(system, user, temperature = 0.7) {
-  const key = document.getElementById("key").value.trim();
+  const inputKey = document.getElementById("key")?.value.trim();
+  const key = inputKey || GROQ_API_KEY;
+
+  
   const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: {

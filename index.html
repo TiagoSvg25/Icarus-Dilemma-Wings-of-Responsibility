@@ -334,7 +334,11 @@
                 renderRandomCaseStudy();
             }
 
-            else casePanel.classList.remove("is-open");
+            else{
+                casePanel.classList.remove("is-open");
+
+                if (typeof resetIcarusSession == "function") resetIcarusSession();
+            }
         };
     </script>
 </html>

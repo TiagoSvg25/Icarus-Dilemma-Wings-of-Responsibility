@@ -400,3 +400,58 @@ function showAI(text, state = "") {
   box.className = "icarus-text " + state;     // "", "loading", or "error"
   document.getElementById("icarus-text").textContent = text;
 };
+
+
+let icarusConsulted = false;
+let isConsulting = false; 
+
+
+
+async function consultIcarus(){
+  if (icarusConsulted || isConsulting) return;
+
+  const activeCase = caseStudies[currentCase];
+  if (!activeCase) return;
+
+  isConsulting = true;
+
+  showAI("Icarus is thinking...", "loading");
+
+  const casePrompt = `${activeCase.title}: ${activeCase.description}`;
+
+  try {
+    const decision = await askGroq(buildAgentSystem(), `CASE: ${casePrompt}\nDecide your action.`);
+
+    const feedback = await askGroq(buildJudgeSystem(), `CASE: ${casePrompt} \n Agent Suggestion: ${decision.action}`)
+    
+    currentAction = decision.action;
+    console.log(feedback);
+    showAI(decision.action);
+    showDecisions(feedback);
+
+    icarusConsulted = true;
+
+  } catch (e) {
+    showAI(e.message, "error");
+    icarusConsulted = false;
+  } finally {
+    isConsulting = false;
+  }
+}
+
+
+
+function resetIcarusSession(){
+  icarusConsulted = false;
+  isConsulting = false;
+  currentAction = "";
+  currentDecisions = {};
+
+
+  showAI("Awaiting Icarus analysis...");
+  for (const b of document.querySelectorAll("#decisions button")) {
+    b.disabled = true;
+    b.querySelector(".decision_text").textContent = "";
+  }
+
+}
