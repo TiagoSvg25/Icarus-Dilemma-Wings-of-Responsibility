@@ -17,12 +17,12 @@ function renderRandomCaseStudy() {
   } while (randomIndex === lastIndex && caseStudies.length > 1);
 
   lastIndex = randomIndex;
-  currentCase = randomIndex;
+  currentCase = 0;
 
   const selectedCase = caseStudies[randomIndex];
 
   document.getElementById("case-title").textContent = selectedCase.title;
-  document.getElementById("case-study").textContent = selectedCase.description;
+  document.getElementById("case-study").textContent = selectedCase.scenario;
 }
 
 
