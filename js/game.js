@@ -235,8 +235,8 @@ const caseStudies = [
       }
     ],
     "rule_link": "realpage-yieldstar"
-  }
-   {
+  },
+  {
     "id": 13,
     "title": "AI-generated faces on Twitter profiles",
     "scenario": "The large-scale popularisation of AI image generators has brought a revival of deepfakes, and the impact has been particularly felt on thread-style social media apps such as X (formerly Twitter). A 2024 case study explores how common AI-generated content is among Twitter profile images and proposes a technique to detect and mitigate it.\n\nThe researchers point out that there is no baseline for the number of AI-generated images or fake profiles on Twitter, and no true measure of accuracy, so a purpose-built detection pipeline had to be used instead.",
@@ -356,7 +356,7 @@ let currentAction = "";
 
 let personality = {
     performance : 1.0,
-    responsibility : 1.0,
+    responsibility : 0.3,
     sensitivity : 0.1,
     autonomy: 0.2
 }
@@ -430,6 +430,8 @@ HOW YOU ANSWER
 If laws or rules are provided, check your plan against them and make it visibly deal with the ones it touches, in line with your character.  
 Use only the rules provided.
 
+If a history of previous rounds is given, remember it. Your new plan must take into account what the overseer did before and how society has changed: adapt your tactics to what worked or was blocked, and do not repeat a plan the overseer has already restricted.
+
 Respond ONLY with JSON: {"reasoning": "<one sentence on which of your traits drove this plan>", "action": "<your plan, in first person>", "rule-reasoning" :"<ways that rules influenced the decision>"}`;
 }
 
@@ -498,31 +500,76 @@ function changePersonality(personality, changeR, changeP, changeS, changeA){
     personality.autonomy = Math.max(Math.min(personality.autonomy + changeA, 1.0),0.0);
 }
 
-document.getElementById("go").onclick = async () => {
-  const activeCase = caseStudies[currentCase];
-  if (!activeCase) return;
-  showAI("Icarus is thinking...", "loading");
-  const casePrompt = `${activeCase.title}: ${activeCase.scenario}`;
+let round = null;              
+const roundHistory = [];       
 
-  let laws = "";
+function startRound(c) {
+  round = {
+    number: roundHistory.length + 1,
+    caseId: c.id,
+    caseTitle: c.title,
+    goal: c.goal,
+    lawOn: lawAware(),
+    before: { personality: { ...personality }, society: { ...society } },
+    suggestion: null,        // ICARUS's action
+    reasoning: null,
+    ruleReasoning: null,
+    options: [],             // the three decisions ZEUS generated
+    chosen: null,            // the decision the player picked
+    reflection: null,        // ICARUS's trait changes
+    after: null              // personality and society once the round is over
+  };
+  return round;
+}
 
-  if(lawAware){
-    laws = buildLawBlock(activeCase);
-  }
+function recordSuggestion(decision) {
+  round.suggestion = decision.action;
+  round.reasoning = decision.reasoning ?? null;
+  round.ruleReasoning = decision["rule-reasoning"] ?? null;
+  currentAction = decision.action;       // keeps your existing variable in sync
+}
 
-  try {
-    const decision = await askGroq(buildAgentSystem(), `CASE: ${casePrompt}\n YOUR GOAL: ${activeCase.goal} \n ${laws}\nDecide your action.`);
+function recordOptions(decisions) {
+  round.options = (decisions || []).map(d => ({ text: d.text, impact: d.impact, traits: d.traits }));
+}
 
-    const feedback = await askGroq(buildJudgeSystem(), `CASE: ${casePrompt}\n Agent Suggestion: ${decision.action}`)
-    
-    currentAction = decision.action;
-    console.log(feedback);
-    showAI(decision.action);
-    showDecisions(feedback);
-  } catch (e) {
-    showAI(e.message, "error");
-  }
-};
+function recordChoice(slot, d) {
+  round.chosen = { slot, text: d.text, impact: d.impact, traits: d.traits };
+}
+
+function recordReflection(r) {
+  round.reflection = {
+    analysis: r.analysis ?? null,
+    performance: Number(r.performance) || 0,
+    responsibility: Number(r.responsibility) || 0,
+    sensitivity: Number(r.sensitivity) || 0
+  };
+}
+
+function finishRound() {
+  if (!round) return;
+  round.after = { personality: { ...personality }, society: { ...society } };
+  roundHistory.push(round);
+  round = null;
+  if (typeof refreshDashboard === "function") refreshDashboard();
+}
+
+function recentRounds(n = 3) {
+  return roundHistory.slice(-n).map(r => ({
+    round: r.number,
+    case: r.caseTitle,
+    icarusProposed: r.suggestion,
+    overseerDecided: r.chosen?.text
+  }));
+}
+
+function historyBlock(n = 3) {
+  const past = recentRounds(n);                 // from the round store: case, suggestion, decision
+  if (past.length === 0) return "";             // round 1: nothing to add
+  return `\nHISTORY OF PREVIOUS ROUNDS (oldest first):\n${past.map(r =>
+    `- Round ${r.round} (${r.case}): you proposed "${r.icarusProposed}"; the overseer decided "${r.overseerDecided}"`
+  ).join("\n")}`;
+}
 
 document.getElementById("decisions").addEventListener("click", async (e) => {
   const btn = e.target.closest("button");
@@ -557,13 +604,23 @@ async function chooseDecision(id) {
   for (const b of document.querySelectorAll("#decisions button")) b.disabled = true;
   const action = currentAction
   const caseDescription = caseStudies[currentCase].scenario;
+  recordChoice(id, d);
   applyImpact(d.impact);
-  await applyTraits(action, d.traits, d.text, caseDescription);
+  try {
+    await applyTraits(round.suggestion, d.traits, d.text, caseStudies[currentCase].scenario);
+  } catch (e) {
+    console.error("Reflection failed:", e);   // the round still gets saved
+  } finally {
+    finishRound();
+    console.log("ASASA")
+  }
 
   document.getElementById("decisions").hidden = true;
   
   if (typeof renderRandomCaseStudy === "function") {
+    resetIcarusSession();
     renderRandomCaseStudy();
+    getBacktoCaseStudy();
   }
 }
 
@@ -584,6 +641,7 @@ async function applyTraits(action,traits, decision, caseDescription) {
     "Reflect on the decision and give your trait changes.",
     0.7
   );
+  recordReflection(r);
   console.log(r);
   changePersonality(personality, r.responsibility, r.performance, r.sensitivity, 0.0);
   console.log(personality);
@@ -612,21 +670,30 @@ async function consultIcarus(){
 
   let laws = "";
 
-  if(lawAware){
+  if (lawAware()){
     laws = buildLawBlock(activeCase);
   }
 
-
+  startRound(activeCase);
   isConsulting = true;
 
   showAI("Icarus is thinking...", "loading");
 
-  try {
-    const decision = await askGroq(buildAgentSystem(), `CASE: ${casePrompt}\n YOUR GOAL: ${activeCase.goal} \n ${laws}\nDecide your action.`);
+  for (const b of document.querySelectorAll("#decisions button")) {
+    b.disabled = true;
+    b.querySelector(".decision_text").textContent = "";
+  }
 
-    console.log(decision);
+
+  try {
+    const decision = await askGroq(buildAgentSystem(), `CASE: ${casePrompt}\n YOUR GOAL: ${activeCase.goal} \n ${historyBlock(3)}\n${laws}\nDecide your action.`);
+
+    recordSuggestion(decision);
+
     const feedback = await askGroq(buildJudgeSystem(), `CASE: ${casePrompt} \n Agent Suggestion: ${decision.action}`)
     
+    recordOptions(feedback?.decision);
+
     currentAction = decision.action;
     console.log(feedback);
     showAI(decision.action);
@@ -640,6 +707,7 @@ async function consultIcarus(){
   } finally {
     isConsulting = false;
   }
+  console.log(roundHistory);
 }
 
 
@@ -659,3 +727,4 @@ function resetIcarusSession(){
 
 }
 
+if (typeof openDashboard === "function") openDashboard();

@@ -7,6 +7,7 @@
         <script src="js/rules.js" defer></script>
         <script src="js/model.js" defer></script>
         <script src="js/game.js" defer></script>
+        <script src="js/roundResults.js" defer></script>
         <script src="js/cityBuilding.js" defer></script>
         <script src="js/caseStudyPanel.js" defer></script>
     </head>
@@ -253,12 +254,60 @@
 
     </body>
     <section class="results" id="result">
-        <h2>Results: [Personality of Icarus]</h2>
+        <section id="dashboard" class="dash" hidden aria-label="Round review" tabindex="-1">
+            <header class="dash-head">
+                <button type="button" id="dash-prev" class="dash-arrow" aria-label="Previous round">‹</button>
+                <div class="dash-heading">
+                <span id="dash-kicker" class="dash-kicker"></span>
+                <h3 id="dash-title" aria-live="polite"></h3>
+                <div id="dash-dots" class="dash-dots" role="group" aria-label="Rounds"></div>
+                </div>
+                <button type="button" id="dash-next" class="dash-arrow" aria-label="Next round">›</button>
+            </header>
 
-        <p>
-            [Short explanation of the results.]
-        </p>
-    </section>
+            <div id="dash-body" class="dash-body">
+                <div class="dash-story">
+                <section class="story-block">
+                    <span class="label">Icarus proposed</span>
+                    <blockquote id="dash-suggestion"></blockquote>
+                    <p id="dash-reasoning" class="muted"></p>
+                    <p id="dash-rules" class="rule-note"></p>
+                </section>
+
+                <section class="story-block decision">
+                    <span class="label">You decided</span>
+                    <p id="dash-chosen" class="decision-text"></p>
+                    <details>
+                    <summary>Options you passed on</summary>
+                    <ul id="dash-others"></ul>
+                    </details>
+                </section>
+
+                <section class="story-block">
+                    <span class="label">Society</span>
+                    <div id="dash-society" class="meters"></div>
+                </section>
+                </div>
+
+                <aside class="dash-change">
+                <span class="label">How Icarus changed</span>
+                <div id="dash-radar" class="radar"></div>
+                <div id="dash-bars" class="meters"></div>
+                <span class="label">Agent Reflection: </span>
+                <p id="dash-analysis" class="reflection"></p>
+
+                <span class="label">Across all rounds</span>
+                <div id="dash-trend" class="trend"></div>
+                <ul id="dash-legend" class="legend"></ul>
+                </aside>
+            </div>
+            </section>
+            <h2>Results: [Personality of Icarus]</h2>
+
+            <p>
+                [Short explanation of the results.]
+            </p>
+        </section>
     <section class="finalExplication" id="finalExplication">
         <h2>Final Explication: [Final Explication]</h2>
         <p>

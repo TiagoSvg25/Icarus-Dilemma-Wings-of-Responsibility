@@ -17,7 +17,7 @@ function renderRandomCaseStudy() {
   } while (randomIndex === lastIndex && caseStudies.length > 1);
 
   lastIndex = randomIndex;
-  currentCase = 0;
+  currentCase = lastIndex;
 
   const selectedCase = caseStudies[randomIndex];
 
