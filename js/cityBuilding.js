@@ -5,8 +5,8 @@ const progressBuildings = [
     {id: "crane_01", x: 1105, y: 990, w: 369.11, h: 447.37, src: "assets/city/progressBuildings/crane_01.png", level: 1, layer: "middle"},
     {id: "mbg_07", x: 129, y: 1050, w: 197.51, h: 389.18, src: "assets/city/progressBuildings/mbg_07.png", level: 1, layer: "middle"},
     {id: "crane_03", x: 2005, y: 1180, w: 245.24, h: 258.37, src: "assets/city/progressBuildings/crane_03.png", level: 1, layer: "front"},
-    {id: "lamp_01", x: 1796, y: 1297, w: 46.77, h: 141.3, src: "assets/city/frontBuildings/lamp_01.png", level: 1, layer:"front", replace: "lamp_01"},
-    {id: "tree_01", x: 1862, y: 1284, w: 126.68, h: 169.5, src: "assets/city/frontBuildings/tree_01.png", level: 1, layer:"front", replace: "tree_01"},
+    {id: "plamp_01", x: 1796, y: 1297, w: 46.77, h: 141.3, src: "assets/city/frontBuildings/lamp_01.png", level: 1, layer:"front", replace: "lamp_01"},
+    {id: "ptree_01", x: 1862, y: 1284, w: 126.68, h: 169.5, src: "assets/city/frontBuildings/tree_01.png", level: 1, layer:"front", replace: "tree_01"},
     {id: "bg_10", x: 1860, y: 566, w: 172.59, h: 882.89, src: "assets/city/progressBuildings/bg_10.png", level: 2, layer: "back", replace: "bg_02"},
     {id: "crane_02", x: 236, y: 812, w: 346.45, h: 637.37, src: "assets/city/progressBuildings/crane_02.png", level: 2, layer: "back", replace: "bg_08"},
     {id: "fbg_05", x: 2102, y: 1292, w: 147.74, h: 150.1, src: "assets/city/progressBuildings/fbg_05.png", level: 2, layer: "front", replace: "crane_03"},
@@ -40,7 +40,7 @@ const ruinBuildings = [
     {id: "rfbg_04", x: 23, y: 1343, w: 116.98, h: 94.6, src: "assets/city/ruinBuildings/rfbg_04.png", level: 3, layer: "front", replace:"rfbg_01"},
     {id: "rfbg_06", x: 1309, y: 1352.5, w: 107, h: 84.5, src: "assets/city/ruinBuildings/rfbg_06.png", level: 3, layer: "front", replace:"rfbg_05"},
     {id: "rfbg_07", x: 1556, y: 1275, w: 171.5, h: 170.99, src: "assets/city/ruinBuildings/rfbg_07.png", level: 3, layer: "front", replace:"fbg_01"},
-    {id: "rfbg_08", x: 972, y: 1306, w: 185.27, h: 131.68, src: "assets/city/ruinBuildings/rfbg_08.png", level: 3, layer: "front", replace:"rfb_02"},
+    {id: "rfbg_08", x: 972, y: 1306, w: 185.27, h: 131.68, src: "assets/city/ruinBuildings/rfbg_08.png", level: 3, layer: "front", replace:"rfbg_02"},
     {id: "rbg_10", x: 895, y: 994, w: 115, h: 454.78, src: "assets/city/ruinBuildings/rbg_10.png", level: 3, layer: "back", replace:"bg_07"},
     {id: "rbg_11", x: 1044, y: 914, w: 223.81, h: 522.72, src: "assets/city/ruinBuildings/rbg_11.png", level: 3, layer: "back", replace:"bg_03"},
     {id: "rbg_12", x: 1383, y: 964, w: 209.55, h: 473.18, src: "assets/city/ruinBuildings/rbg_12.png", level: 3, layer: "back", replace:"bg_06"},
@@ -121,7 +121,83 @@ function showBuildings(id, visibility){
 }
 
 
+
+
+function initDynamicBuildings(builidngList){
+    builidngList.forEach(building => {
+        buildingLayer([building], building.layer + "_layer");
+        showBuildings(building.id, false);
+    })
+}
+
+function getProgressionLevel(capital , damages){
+    if (damages > DAMAGE_THRESHOLD) return 0;
+    
+    else if (capital <= 0.4) return 1;
+    
+    else if (capital <= 0.7) return 2;
+    
+    return 3;
+}
+
+
+function getDamagesLevel(damages){
+    if (damages < DAMAGE_THRESHOLD) return 0;
+    
+    else if (damages <= 0.4) return 1;
+
+    else if (damages <= 0.7) return 2;
+
+    return 3;
+}
+
+
+function showVariablesValues(){
+    const capitalVariableElement = document.getElementById("capital-variable");
+    const trustVariableElement = document.getElementById("trust-variable");
+    const damagesVariableElement = document.getElementById("damages-variable");
+
+    capitalVariableElement.innerHTML = society.capital;
+    trustVariableElement.innerHTML = society.trust;
+    damagesVariableElement.innerHTML = society.damages;
+}
+
+function updateCityBuilding(capital, damages){
+    const damageLevel = getDamagesLevel(damages);
+    const capitalLevel = getProgressionLevel(capital, damages);
+
+    [...backBuildings,...middleBuildings,...frontBuildings].forEach( element => showBuildings(element.id, true));
+
+    progressBuildings.forEach(element => {showBuildings(element.id,false)});
+    ruinBuildings.forEach(element => {showBuildings(element.id, false)});
+
+    for (let level = 1; level <= capitalLevel; level++){
+        progressBuildings.filter(b => b.level == level).forEach(
+            element => {
+                if (element.replace && buildingElements[element.replace]){
+                    showBuildings(element.replace, false);
+                }
+                showBuildings(element.id,true);
+            }
+        )
+    }
+    
+    ruinBuildings.filter(
+        elementLevel => elementLevel.level == damageLevel
+    ).forEach(
+        building => {
+            if (building.replace && buildingElements[building.replace]){
+                showBuildings(building.replace, false);
+            }
+            showBuildings(building.id, true);
+        }
+    )
+    showVariablesValues();
+}
+
 buildingLayer(backBuildings, "back_layer");
-buildingLayer(middleBuildings, "middle_layer")
-buildingLayer(frontBuildings, "front_layer")
-drawStickmans(crowdPositions)
+buildingLayer(middleBuildings, "middle_layer");
+buildingLayer(frontBuildings, "front_layer");
+drawStickmans(crowdPositions);
+initDynamicBuildings(progressBuildings);
+initDynamicBuildings(ruinBuildings);

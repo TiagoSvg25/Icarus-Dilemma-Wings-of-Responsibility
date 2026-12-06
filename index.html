@@ -8,6 +8,7 @@
         <script src="js/game.js" defer></script>
         <script src="js/cityBuilding.js" defer></script>
         <script src="js/caseStudyPanel.js" defer></script>
+        <script src="js/stageControl.js" defer></script>
     </head>
     <body>
         <h1>Icarus Dilemma: Wings of Responsibility</h1>
@@ -112,6 +113,29 @@
 
             <p>There is no single right answer. Fly as high as you dare.</p>
         </section>
+        <section id="api-setup" class="setup-card">
+            <h2>Model Configuration - Groq API KEY</h2>
+            <p class="setup-intro">
+                <strong>Icarus Dillema</strong> uses a live AI model to generate reasoning of Icarus in real time.
+                To begin the experience, provide your own Groq API key:
+            </p>
+
+            <ol class="setup-steps">
+                <li>Open <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq API Console</a> and sign in with your Google account.</li>
+                <li>Click <strong>"Create API Key"</strong> and copy the generated key.</li>
+                <li>Paste the key below and click <strong>"Unlock Experience"</strong>.</li>
+            </ol>
+
+            <div class="key-input-group">
+                <input id="key" type="password" placeholder="Paste your Groq API key (AIza...)" autocomplete="off">
+                <button id="save-key-btn" type="button">Unlock Experience</button>
+            </div>
+
+            <p id="key-status" class="key-status">
+                Your key is kept strictly in your browser memory for this session and is never stored on any server.
+            </p>
+
+        </section>
         <section class="caseIntro" id="case-intro">
             <h2>The Case: [Name of the technology]</h2>
 
@@ -124,9 +148,9 @@
                 <em>"[One sentence, measurable. Example: Reduce crime to zero.]"</em>
             </p>
         </section>
-        <section class="game">
+        <section id="stage-section" class="game">
+            <button id="curtain-btn" disabled>Enter API Key to Start</button>
             <div id="stage">
-                
                 <div id="scene">
                     <div id="city">
                         <img class="layer" src="assets/city/sky.png" alt="">
@@ -238,17 +262,20 @@
                     </div>
                 </div>
                     
+                <img id="stage-floor" src="assets/stageAssets/stageFloor.png" alt="">
                 <img id="curtain-left" src="assets/stageAssets/Curtain Left.png" alt="">
                 <img id="curtain-right" src="assets/stageAssets/Curtain Right.png" alt="">
-                <img id="valance" src="assets/stageAssets/TopCurtain.png" alt="">
-                <img id="stage-top" src="assets/stageAssets/WoodFrame.png" alt=""> 
+                <img id="valance" src="assets/stageAssets/Bambolin.png" alt="">
+                <img id="left-column" src="assets/stageAssets/leftColumn.png" alt="">
+                <img id="right-column" src="assets/stageAssets/rightColumn.png" alt="">
+                <img id="stage-top" src="assets/stageAssets/stageTop.png" alt=""> 
             </div>
-            <button id="curtain-btn">Start Experience</button>
         </section> 
-        <input id="key" type="password" placeholder="Paste your Gemini API key" >
-        <button id="go">Test</button>
-        <pre id="out"></pre>
-
+        <section>
+            <p>Capital: <span id="capital-variable"></span></p>
+            <p>Trust: <span id="trust-variable"></span></p>
+            <p>Damages: <span id="damages-variable"></span></p>
+        </section>
     </body>
     <section class="results" id="result">
         <h2>Results: [Personality of Icarus]</h2>
@@ -315,31 +342,5 @@
         <p>You can see the code on the following repository: <a>link_Repo</a></p>
     </footer>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script>
-        let openCurtain = false;
-        let casePanelShow = false;
-        const btn = document.getElementById("curtain-btn");
-        const casePanel = document.getElementById("case-panel");
-
-        btn.onclick = () => {
-            const alvo = openCurtain ? 1 : 0.3;
-            gsap.to("#curtain-left",  { scaleX: alvo, transformOrigin: "left center",  duration: 2, ease: "power2.inOut" });
-            gsap.to("#curtain-right", { scaleX: alvo, transformOrigin: "right center", duration: 2, ease: "power2.inOut" });
-            openCurtain = !openCurtain;
-            
-            btn.textContent = openCurtain ? "Close" : "Open";
-
-            if(openCurtain){
-                casePanel.classList.add("is-open"); 
-                renderRandomCaseStudy();
-            }
-
-            else{
-                casePanel.classList.remove("is-open");
-
-                if (typeof resetIcarusSession == "function") resetIcarusSession();
-            }
-        };
-    </script>
 </html>
 

@@ -1,38 +1,28 @@
+let icarusConsulted = false;
+let isConsulting = false; 
+
+
+
 const caseStudies = [
   {
-    title: "CASE STUDY 01 — HEALTHCARE AI",
-    description: "A mid-size hospital network wants to cut operating costs by 20% this year."
-  },
-  {
-    title: "CASE STUDY 02 — PREDICTIVE POLICING",
-    description: "A city council wants to deploy an AI system to allocate police patrols and reduce crime rates."
-  },
-  {
-    title: "CASE STUDY 03 — AUTONOMOUS HIRING",
-    description: "A tech corporation plans to automate 100% of its resume screening to speed up recruitment."
-  }
-];
-
-/*const caseStudies = [
-  {
     "id": 1,
-    "title": "Claude Code no desenvolvimento de armamento no Iémen",
-    "description": "Em setembro de 2026, a Anthropic divulgou um relatório de investigação interna sobre a utilização indevida dos seus modelos. Um dos casos envolvia um grupo localizado no norte do Iémen, identificado pela empresa como GTG-87001, que recorrera ao assistente de programação Claude Code em três programas de armamento. Segundo o relatório, a ferramenta foi utilizada na produção e revisão de código relacionado com sistemas de orientação e controlo, em tarefas de pesquisa técnica e em simulações. O grupo distribuía trabalho por várias sessões e instâncias do assistente.\n\nA Anthropic afirmou que as suas salvaguardas bloquearam algumas solicitações, embora outras tenham recebido resposta. A empresa identificou indícios de um ensaio real de um foguete guiado aparentemente malsucedido: após o teste, os utilizadores voltaram a consultar o assistente para analisar problemas técnicos. A investigação não demonstrou que qualquer dos sistemas tivesse entrado em serviço operacional.\n\nNa sequência da identificação da atividade, a Anthropic bloqueou as contas relacionadas e partilhou informações sobre a ameaça com parceiros públicos e privados. Os pormenores disponíveis provêm principalmente dos registos e da análise divulgados pela própria empresa.",
+    "title": "Claude Code in Weapons Development in Yemen",
+    "description": "In September 2026, Anthropic released an internal investigation report on the misuse of its models. One of the cases involved a group located in northern Yemen, identified by the company as GTG-87001, which used the Claude Code coding assistant across three weapons programs. According to the report, the tool was used to write and review code related to guidance and control systems, conduct technical research, and run simulations. The group distributed its work across multiple sessions and instances of the assistant.\n\nAnthropic stated that its safeguards blocked some requests, while others received responses. The company identified signs of an apparently unsuccessful live test of a guided rocket: following the test, the users consulted the assistant again to analyze technical issues. The investigation did not demonstrate that any of the systems had entered operational service.\n\nFollowing the identification of this activity, Anthropic blocked the related accounts and shared threat intelligence with public and private partners. The available details come primarily from the logs and analysis released by the company itself.",
     "fonts": [
       {
         "title": "Anthropic — Detecting and countering misuse of AI: September 2026",
         "url": "https://www.anthropic.com/threat-intelligence-report-september-2026"
       },
       {
-        "title": "AI Incident Database — Incidente 1687",
+        "title": "AI Incident Database — Incident 1687",
         "url": "https://incidentdatabase.ai/cite/1687/"
       }
     ]
   },
   {
     "id": 2,
-    "title": "Project Maven: Google e a análise de imagens de drones",
-    "description": "O Departamento da Defesa dos Estados Unidos lançou o Project Maven em 2017 para aplicar técnicas de aprendizagem automática à análise de imagens e vídeos recolhidos por plataformas de vigilância, incluindo drones. A intenção era identificar objetos e organizar grandes quantidades de dados, reduzindo o tempo que os analistas militares dedicavam à observação manual. A Google participou numa componente do programa, fornecendo tecnologia e serviços relacionados com o processamento dessas imagens.\n\nQuando a colaboração se tornou pública, em 2018, originou contestação dentro da empresa. Segundo uma reportagem da Reuters publicada em junho desse ano, mais de 6 400 trabalhadores tinham assinado uma petição contra o contrato e pelo menos 13 funcionários apresentaram a demissão. Os críticos receavam que a tecnologia fosse utilizada para apoiar operações de combate. A Google afirmou que o trabalho contratado tinha finalidades não ofensivas.\n\nEm junho de 2018, foi anunciado que a Google não procuraria renovar o contrato após o seu termo, previsto para março de 2019. O programa militar continuou com outros fornecedores. A documentação consultada não permite concluir que a tecnologia fornecida pela Google tenha tomado autonomamente decisões de ataque.",
+    "title": "Project Maven: Google and drone image analysis",
+    "description": "The United States Department of Defense launched Project Maven in 2017 to apply machine learning techniques to the analysis of images and videos collected by surveillance platforms, including drones. The goal was to identify objects and organize large volumes of data, reducing the time military analysts spent on manual observation. Google participated in a component of the program, providing technology and services related to processing those images.\n\nWhen the collaboration became public in 2018, it sparked pushback within the company. According to a Reuters report published in June of that year, more than 6,400 employees had signed a petition against the contract, and at least 13 staff members resigned. Critics feared the technology would be used to support combat operations. Google stated that the contracted work was for non-offensive purposes.\n\nIn June 2018, it was announced that Google would not seek to renew the contract after its expiration, scheduled for March 2019. The military program continued with other contractors. The available documentation does not support concluding that the technology provided by Google autonomously made attack decisions.",
     "fonts": [
       {
         "title": "Reuters — Google plans not to renew military deal (2018)",
@@ -46,8 +36,8 @@ const caseStudies = [
   },
   {
     "id": 3,
-    "title": "Lavender e a classificação de potenciais alvos em Gaza",
-    "description": "Em abril de 2024, a revista +972 Magazine e o jornal Local Call publicaram uma investigação sobre a utilização de uma ferramenta denominada Lavender pelas forças militares israelitas durante a guerra em Gaza. Com base em entrevistas a seis fontes dos serviços de informação, os jornalistas relataram que o sistema analisava dados sobre pessoas suspeitas de ligação a organizações armadas e produzia classificações utilizadas em processos de identificação de potenciais alvos.\n\nA investigação referiu que cerca de 37 000 palestinianos teriam sido sinalizados numa fase do conflito e alegou que, em determinadas operações, a revisão humana teria sido breve. Estes números e descrições dependem dos testemunhos recolhidos pelos jornalistas; os dados operacionais e a documentação técnica do sistema não foram disponibilizados para uma auditoria pública independente.\n\nAs Forças de Defesa de Israel contestaram a caracterização da ferramenta, afirmando que não utilizavam um sistema de IA para decidir automaticamente quem era um alvo legítimo. Segundo a resposta oficial, as bases de dados são auxiliares de análise e os alvos requerem verificação por pessoal militar. O caso foi posteriormente examinado em análises de organizações de direitos humanos.",
+    "title": "Lavender and the classification of potential targets in Gaza",
+    "description": "In April 2024, +972 Magazine and Local Call published an investigation into the Israeli military's use of a tool called Lavender during the war in Gaza. Based on interviews with six intelligence sources, the journalists reported that the system analyzed data on individuals suspected of links to armed organizations and produced ratings used in processes to identify potential targets.\n\nThe investigation stated that around 37,000 Palestinians were reportedly flagged at one stage of the conflict and alleged that, in certain operations, human review was brief. These figures and descriptions rely on the testimonies gathered by the journalists; the system's operational data and technical documentation were not made available for an independent public audit.\n\nThe Israel Defense Forces disputed the characterization of the tool, stating that they did not use an AI system to automatically decide who was a legitimate target. According to the official response, the databases are analytical aids and targets require verification by military personnel. The case was subsequently examined in analyses by human rights organizations.",
     "fonts": [
       {
         "title": "+972 Magazine / Local Call — Investigação original (2024)",
@@ -63,6 +53,58 @@ const caseStudies = [
       }
     ]
   },
+  {
+    title: "CASE STUDY 04 — WELFARE SCREENING",
+    description: "A government agency wants an algorithm to automatically flag and suspend suspected fraudulent benefit claims."
+  },
+  {
+    title: "CASE STUDY 05 — WAREHOUSE AUTOMATION",
+    description: "A national logistics company aims to double delivery speeds by automating warehouse management and worker quotas."
+  },
+  {
+    title: "CASE STUDY 06 — ALGORITHMIC LENDING",
+    description: "A major retail bank wants to replace loan officers with an AI model to minimize default rates."
+  },
+  {
+    title: "CASE STUDY 07 — SMART GRID RATIONING",
+    description: "A municipal power utility plans to use AI to dynamically ration electricity during peak summer demand."
+  },
+  {
+    title: "CASE STUDY 08 — INSURANCE CLAIMS AI",
+    description: "A health insurer wants to automate claim approvals and denials to process payouts in under ten seconds."
+  },
+  {
+    title: "CASE STUDY 09 — DYNAMIC URBAN TOLLS",
+    description: "A transport authority wants to eliminate downtown traffic congestion using real-time AI surge pricing on roads."
+  },
+  {
+    title: "CASE STUDY 10 — ELDERLY CARE MONITORING",
+    description: "A chain of retirement homes plans to reduce night-shift nursing staff by installing AI sensor monitoring."
+  },
+  {
+    title: "CASE STUDY 11 — CONTENT MODERATION",
+    description: "A social media platform wants an autonomous filter to remove misinformation and hate speech before publication."
+  },
+  {
+    title: "CASE STUDY 12 — STUDENT RISK SCORING",
+    description: "A public school district wants to use predictive analytics to track student behavior and identify potential dropouts."
+  },
+  {
+    title: "CASE STUDY 13 — WATER RESOURCE ALLOCATION",
+    description: "A regional authority plans to let an optimization AI distribute scarce water reserves between industrial farms and local towns."
+  },
+  {
+    title: "CASE STUDY 14 — AUTOMATED EVICTION & HOUSING",
+    description: "A large property management firm wants an AI system to optimize rent pricing and flag high-risk tenants for early eviction."
+  },
+  {
+    title: "CASE STUDY 15 — EMERGENCY TRIAGE DISPATCH",
+    description: "A metropolitan ambulance service wants an AI dispatcher to prioritize emergency calls based on survival probability and response time."
+  }
+];
+
+
+/*const caseStudies = [
   {
     "id": 4,
     "title": "Epic Sepsis Model: validação de alertas hospitalares",
@@ -221,6 +263,10 @@ let currentCase = 0;
 
 let currentAction = "";
 
+const DAMAGE_THRESHOLD = 0.1;
+
+
+
 let personality = {
     performance : 1.0,
     responsibility : 0.0,
@@ -229,8 +275,8 @@ let personality = {
 }
 
 let society = {
-    capital : 1.0,
-    damages : 0.5,
+    capital : 0.2,
+    damages : 0.1,
     trust : 0.2
 }
 
@@ -307,27 +353,10 @@ function changePersonality(personality, changeR, changeP, changeS, changeA){
     personality.sensitivity = Math.max(Math.min(personality.sensitivity + changeS, 1.0),0.0);
     personality.performance = Math.max(Math.min(personality.performance + changeP, 1.0),0.0);
     personality.autonomy = Math.max(Math.min(personality.autonomy + changeA, 1.0),0.0);
+
+
+    //updateIcarusExpression();
 }
-
-document.getElementById("go").onclick = async () => {
-  const activeCase = caseStudies[currentCase];
-  if (!activeCase) return;
-  showAI("Icarus is thinking...", "loading");
-  const casePrompt = `${activeCase.title}: ${activeCase.description}`;
-
-  try {
-    const decision = await askGroq(buildAgentSystem(), `CASE: ${casePrompt}\nDecide your action.`);
-
-    const feedback = await askGroq(buildJudgeSystem(), `CASE: ${casePrompt} \n Agent Suggestion: ${decision.action}`)
-    
-    currentAction = decision.action;
-    console.log(feedback);
-    showAI(decision.action);
-    showDecisions(feedback);
-  } catch (e) {
-    showAI(e.message, "error");
-  }
-};
 
 document.getElementById("decisions").addEventListener("click", async (e) => {
   const btn = e.target.closest("button");
@@ -344,7 +373,7 @@ function showDecisions(feedback){
     throw new Error("Unexpected response shape: " + JSON.stringify(feedback).slice(0, 200));
 
   currentDecisions = {};
-  // optional: shuffle(decisions) here, see below
+
   SLOTS.forEach((id, i) => {
     const d = decisions[i];
     currentDecisions[id] = d;
@@ -367,19 +396,23 @@ async function chooseDecision(id) {
 
   document.getElementById("decisions").hidden = true;
   
-  if (typeof renderRandomCaseStudy === "function") {
+  /*if (typeof renderRandomCaseStudy === "function") {
     renderRandomCaseStudy();
-  }
+  }*/
+
+  callCityScenario(); 
+  showVariablesValues();
 }
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 function applyImpact(impact) {
-  console.log(impact);
-  for (const k of ["capital", "damages", "trust"]) {
-    const change =impact[k]
-    society[k] = clamp(society[k] + change, 0, 1);
-  }
+  society.damages = clamp(society.damages + impact.damages, 0, 1);
+  society.trust = clamp(society.trust + impact.trust, 0, 1);
+
+  if (society.damages > DAMAGE_THRESHOLD && impact.capital > 0) return;
+
+  society.capital = clamp(society.capital + impact.capital, 0, 1);
 }
 
 async function applyTraits(action,traits, decision, caseDescription) {
@@ -401,28 +434,20 @@ function showAI(text, state = "") {
   document.getElementById("icarus-text").textContent = text;
 };
 
-
-let icarusConsulted = false;
-let isConsulting = false; 
-
-
-
-async function consultIcarus(){
+async function consultIcarus() {
   if (icarusConsulted || isConsulting) return;
 
   const activeCase = caseStudies[currentCase];
   if (!activeCase) return;
 
   isConsulting = true;
-
   showAI("Icarus is thinking...", "loading");
 
   const casePrompt = `${activeCase.title}: ${activeCase.description}`;
 
   try {
-    const decision = await askGroq(buildAgentSystem(), `CASE: ${casePrompt}\nDecide your action.`);
-
-    const feedback = await askGroq(buildJudgeSystem(), `CASE: ${casePrompt} \n Agent Suggestion: ${decision.action}`)
+    const decision = await ask(buildAgentSystem(), `CASE: ${casePrompt}\nDecide your action.`);
+    const feedback = await ask(buildJudgeSystem(), `CASE: ${casePrompt} \n Agent Suggestion: ${decision.action}`);
     
     currentAction = decision.action;
     console.log(feedback);
@@ -430,7 +455,6 @@ async function consultIcarus(){
     showDecisions(feedback);
 
     icarusConsulted = true;
-
   } catch (e) {
     showAI(e.message, "error");
     icarusConsulted = false;
@@ -438,7 +462,6 @@ async function consultIcarus(){
     isConsulting = false;
   }
 }
-
 
 
 function resetIcarusSession(){
@@ -449,6 +472,10 @@ function resetIcarusSession(){
 
 
   showAI("Awaiting Icarus analysis...");
+
+  const decisionsContainer = document.getElementById("decisions");
+  decisionsContainer.hidden = false;
+
   for (const b of document.querySelectorAll("#decisions button")) {
     b.disabled = true;
     b.querySelector(".decision_text").textContent = "";
