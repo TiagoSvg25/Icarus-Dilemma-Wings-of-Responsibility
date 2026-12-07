@@ -65,8 +65,7 @@
       return;
     }
 
-    setText("dash-kicker", `Round ${r.number} of ${list.length}`);
-    setText("dash-title", r.caseTitle);
+    setText("dash-kicker", `Round ${r.number} of ${list.length}${r.autonomous ? " · Icarus decided alone" : ""}`);    setText("dash-title", r.caseTitle);
     renderDots(list);
 
     setText("dash-suggestion", r.suggestion);

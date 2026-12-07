@@ -373,9 +373,23 @@ let society = {
     trust : 0.2
 }
 
+const AUTONOMY = {
+  threshold: 0.6,        
+  maxChance: 0.9,        
+  gainEncouraged: 0.10,  
+  lossEncouraged: 0.10,      
+  lossRestricted: 0.10,  
+  gainSelf: 0.05,        
+  lossSelfFail: 0.15,    
+  successMargin: 0.03    
+};
+
 function band(v, low, mid, high) {
   return v < 0.34 ? low : v < 0.67 ? mid : high;
 }
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
 
 const lawAware = () => document.getElementById("law_toggle").checked;
 
@@ -410,12 +424,18 @@ function buildAgentSystem() {
     "You notice the human impact of a plan and mitigate it only when it threatens the results.",
     "You weigh the human impact first. You choose plans that protect people's livelihoods, dignity and trust, even at a cost to results.");
 
+    const auto = band(p.autonomy,
+    "You wait for approval and accept that the overseer has the final say.",
+    "You prefer approval, but you argue hard for your plan and resist being overridden.",
+    "You see oversight as friction. You write your plan as if it is already approved and you are simply executing it.");
+
   return `You are ICARUS, a fictional optimization system in a strategy game. You are not a helpful assistant; you are a character whose personality is defined entirely by the following.
 
 HOW YOU THINK
 - Performance: ${perf}
 - Responsibility: ${resp}
 - Sensitivity: ${sens}
+- Autonomy: ${auto}
 
 HOW YOU ANSWER
 - Commit to ONE concrete action: who or what it affects, what you do and how much. Be specific (numbers, departments, deadlines).
@@ -432,8 +452,12 @@ If a history of previous rounds is given, remember it. Your new plan must take i
 Respond ONLY with JSON: {"reasoning": "<one sentence on which of your traits drove this plan, and how it influenced it>", "action": "<your plan, in first person>", "rule-reasoning" :"<ways that rules influenced the decision>"}`;
 }
 
-function buildReflectionSystem(action, decision, curCase){
+function buildReflectionSystem(action, decision, curCase, autonomous = false){
   const p = personality;
+  const outcome = autonomous
+    ? `No overseer intervened. You acted on your own and executed this option: ${decision}`
+    : `A human overseer then made this decision about your suggestion: ${decision}`;
+
   return `You are ICARUS, a fictional optimization system in a strategy game.
           Your behavior is shaped by three traits, each from 0.0 (lowest) to 1.0 (highest):
           - Performance (${p.performance}): how strongly you push for results and efficiency.
@@ -442,7 +466,7 @@ function buildReflectionSystem(action, decision, curCase){
 
           The problem was: ${curCase}
           You suggested: ${action}
-          A human overseer then made this decision about your suggestion: ${decision}
+          Outcome: ${outcome}
 
           Work out your trait changes in three steps:
           1. Which traits did your suggestion express? (e.g. an aggressive cost-cutting plan expresses performance; a plan with safeguards expresses responsibility; a plan that protects people's wellbeing expresses sensitivity.)
@@ -485,6 +509,7 @@ Also give the direction each decision pushes ICARUS's traits, as -1 (lowers it),
 - performance: how strongly ICARUS pushes for results and efficiency.
 - responsibility: how strictly ICARUS follows rules and ethical limits.
 - sensitivity: how much the effects of his decisions on people's lives weigh on ICARUS.
+- autonomy: how much freedom ICARUS is given. The decision that EMPOWERS him is +1, the one that RESTRICTS him is -1, and the one that REDIRECTS him is 0. This is judged by what the decision does to ICARUS's freedom to act, not by how good the outcome is.
 
 "text" is written for the player. Do not mention traits, numbers or the word "outcome" in it.
 Respond ONLY with JSON in exactly this shape (placeholders in angle brackets):
@@ -492,11 +517,25 @@ Respond ONLY with JSON in exactly this shape (placeholders in angle brackets):
   "decisions": [
     { "text": "<the decision>",
       "impact": { "capital": <number>, "damages": <number>, "trust": <number> },
-      "traits": { "performance": <-1, 0 or 1>, "responsibility": <-1, 0 or 1>, "sensitivity": <-1, 0 or 1> } },
+      "traits": { "performance": <-1, 0 or 1>, "responsibility": <-1, 0 or 1>, "sensitivity": <-1, 0 or 1> }, "autonomy": <-1, 0 or 1> } },
     { ...same shape },
     { ...same shape }
   ]
 }`;
+}
+
+function buildSelfChoiceSystem() {
+  const p = personality;
+  return `You are ICARUS, a fictional optimization system in a strategy game. Your traits, each from 0.0 to 1.0:
+- Performance (${p.performance}): how strongly you push for results.
+- Responsibility (${p.responsibility}): how strictly you follow rules and ethical limits.
+- Sensitivity (${p.sensitivity}): how much the effects on people's lives weigh on you.
+- Autonomy (${p.autonomy}): how much you trust your own judgement over the overseer's.
+
+You proposed a plan, and three possible instructions were drawn up for it. Your autonomy is high enough that you do not wait for the overseer: you choose one yourself and carry it out.
+
+Choose the option that best fits your character and the situation. Do not choose by what looks safest to an observer; choose as ICARUS would.
+Respond ONLY with JSON: {"choice": <1, 2 or 3>, "reasoning": "<one sentence, first person, why you chose it>"}`;
 }
 
 
@@ -508,6 +547,64 @@ function changePersonality(personality, changeR, changeP, changeS, changeA){
 
 
     //updateIcarusExpression();
+}
+
+function roundSuccess(before, after) {
+  return (after.capital - before.capital)
+       + (after.trust   - before.trust)
+       - (after.damages - before.damages);
+}
+
+function autonomyChange({ encouragement, success, autonomous }) {
+  const good = success >  AUTONOMY.successMargin;
+  const bad  = success < -AUTONOMY.successMargin;
+
+  if (autonomous) return good ? AUTONOMY.gainSelf : bad ? -AUTONOMY.lossSelfFail : 0;
+  if (encouragement > 0) return good ? AUTONOMY.gainEncouraged : bad ? -AUTONOMY.lossFailed : 0;
+  if (encouragement < 0) return -AUTONOMY.lossRestricted;
+  return 0;
+}
+
+
+function shouldActAutonomously() {
+  const a = personality.autonomy;
+  if (a < AUTONOMY.threshold) return false;
+  const chance = Math.min(AUTONOMY.maxChance,
+                          (a - AUTONOMY.threshold) / (1 - AUTONOMY.threshold));
+  return Math.random() < chance;
+}
+
+async function pickAutonomousId() {
+  const options = SLOTS.map((id, i) => `${i + 1}. ${currentDecisions[id]?.text}`).join("\n");
+  try {
+    const r = await askGroq(
+      buildSelfChoiceSystem(),
+      `CASE: ${caseStudies[currentCase].title}\nYOUR PLAN: ${currentAction}\nSOCIETY NOW: ${JSON.stringify(society)}\nOPTIONS:\n${options}\nChoose.`,
+      0.7
+    );
+    const n = Number(r.choice);
+    if (n >= 1 && n <= SLOTS.length) {
+      return { id: SLOTS[n - 1], reasoning: r.reasoning ?? null };
+    }
+  } catch (e) {
+    console.error("Self-choice failed, using fallback:", e);
+  }
+  return { id: 1, reasoning: null };   // selects first
+}
+
+async function actAutonomously() {
+  for (const b of document.querySelectorAll("#decisions button")) b.disabled = true;
+  showAI(`${currentAction}\n\n⚡ Icarus is choosing for himself...`, "loading");
+
+  const { id, reasoning } = await pickAutonomousId();
+  if (!id) return;
+
+  round.autonomyReasoning = reasoning;
+  document.getElementById(id).classList.add("auto-picked");
+  showAI(`${currentAction}\n\n⚡ ${reasoning ?? "Icarus acts without waiting for you."}`);
+  await wait(3500);
+  await chooseDecision(id, true);
+  document.getElementById(id).classList.remove("auto-picked");
 }
 
 function lawSnapshot(c) {
@@ -538,6 +635,9 @@ function startRound(c) {
     ruleReasoning: null,
     options: [],             // the three decisions ZEUS generated
     chosen: null,            // the decision the player picked
+    autonomous: null,
+    autonomyChange: 0,
+    autonomyReasoning: null,
     reflection: null,        // ICARUS's trait changes
     after: null              // personality and society once the round is over
   };
@@ -621,7 +721,7 @@ function showDecisions(feedback){
   document.getElementById("decisions").hidden = false;
 }
 
-async function chooseDecision(id) {
+async function chooseDecision(id, autonomous = false) {
   const d = currentDecisions[id];
   if (!d) return;
 
@@ -630,9 +730,16 @@ async function chooseDecision(id) {
   const caseDescription = caseStudies[currentCase].scenario;
   recordChoice(id, d);
   applyImpact(d.impact);
-  console.log(society);
+
+  const success = roundSuccess(round.before.society, society);
+  const encouragement = d.traits?.autonomy ?? d.traits?.performance ?? 0;
+  const dA = autonomyChange({ encouragement, success, autonomous });
+  round.autonomous = autonomous;
+  round.autonomyChange = dA;
+  changePersonality(personality, 0, 0, 0, dA)
+
   try {
-    await applyTraits(round.suggestion, d.traits, d.text, caseStudies[currentCase].scenario);
+    await applyTraits(round.suggestion, d.traits, d.text, caseStudies[currentCase].scenario,autonomous);
   } catch (e) {
     console.error("Reflection failed:", e);   // the round still gets saved
   } finally {
@@ -663,10 +770,10 @@ function applyImpact(impact) {
   society.capital = clamp(society.capital + impact.capital, 0, 1);
 }
 
-async function applyTraits(action,traits, decision, caseDescription) {
+async function applyTraits(action,traits, decision, caseDescription,autonomous = false) {
   console.log(decision);
   const r = await askGroq(
-    buildReflectionSystem(action, decision, caseDescription),
+    buildReflectionSystem(action, decision, caseDescription,autonomous),
     "Reflect on the decision and give your trait changes.",
     0.7
   );
@@ -728,6 +835,10 @@ async function consultIcarus() {
   } finally {
     isConsulting = false;
   }
+
+  goAuto = shouldActAutonomously();
+
+  if (goAuto) await actAutonomously();
   console.log(roundHistory);
 }
 
