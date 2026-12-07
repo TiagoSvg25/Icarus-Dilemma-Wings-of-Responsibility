@@ -12,9 +12,9 @@
     { key: "autonomy",       label: "Autonomy",       color: "#7a5ea8" }
   ];
   const METERS = [
-    { key: "Results", label: "Results", goodWhenUp: true },
+    { key: "capital", label: "Results", goodWhenUp: true },
     { key: "damages", label: "Damages", goodWhenUp: false },
-    { key: "Trust",   label: "Trust",   goodWhenUp: true }
+    { key: "trust",   label: "Trust",   goodWhenUp: true }
   ];
 
   // small DOM helpers (textContent only, so model text can never inject markup)
