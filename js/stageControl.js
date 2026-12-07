@@ -12,30 +12,28 @@ let cityScenario = false;
 const sleepTimeout = ms => new Promise(resolve => setTimeout(resolve, ms));
 let roundsRemaining = 10;
 
-/*
+
 function updateIcarusExpression(){
     const icarusElement = document.querySelector(".icarus");
 
     if(!icarusElement) return;
 
     const {performance, responsability, sensitivity, autonomy } = personality;
-    const humanAlignment = (responsibility + sensitivity) / 2;
+    const humanAlignment = (responsability + sensitivity) / 2;
 
-    let expression = "neutral";
+    let expression = "happy";
 
-    if (humanAlignment >= 0.55 && sensitivity >= 0.45){
-        expression = "happy";
-    }
-
-    else if (performance >= 0.7 && humanAlignment <= 0.3){
+    if (performance >= 0.7 && humanAlignment <= 0.3) {
         expression = "mad";
+    } else if (humanAlignment < 0.55 || sensitivity < 0.45) {
+        expression = "neutral";
     }
 
-    icarusEl.classList.remove("happy", "neutral", "mad");
-    icarusEl.classList.add(expression);
+    icarusElement.classList.remove("happy", "neutral", "mad");
+    icarusElement.classList.add(expression);
 
 }
-*/
+
 
 function validateAndUnlockKey(){
     const keyValue = keyInput.value.trim();
@@ -163,6 +161,6 @@ btn.onclick = async () => {
 
     curtainsMovement();
     btn.textContent = openCurtain ? "Close" : "Open";
-    //updateIcarusExpression();
+    updateIcarusExpression();
     callCaseStudyPanel();
 };
