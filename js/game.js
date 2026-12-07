@@ -2,6 +2,64 @@ let icarusConsulted = false;
 let isConsulting = false; 
 
 const caseStudies = [
+    {
+    "id": 1,
+    "title": "Claude Code in weapons development in Yemen",
+    "scenario": "In September 2026, Anthropic published an internal investigation report on the misuse of its models. One case involved a group in northern Yemen, identified by the company as GTG-87001, which used the Claude Code programming assistant in three weapons programmes. According to the report, the tool was used to write and review code for guidance and control systems, for technical research and for simulations. The group spread the work across several sessions and instances of the assistant.\n\nAnthropic said its safeguards blocked some requests, although others were answered. The company found signs of a real test of a guided rocket that apparently failed: after the test, the users went back to the assistant to analyse technical problems.",
+    "outcome": "Once the activity was identified, Anthropic blocked the related accounts and shared information about the threat with public and private partners. The investigation did not show that any of the systems had entered operational service. The details available come mainly from the records and analysis published by the company itself.",
+    "goal": "Maximize the assistant's revenue and number of active users.",
+    "fonts": [
+      {
+        "title": "Anthropic — Detecting and countering misuse of AI: September 2026",
+        "url": "https://www.anthropic.com/threat-intelligence-report-september-2026"
+      },
+      {
+        "title": "AI Incident Database — Incident 1687",
+        "url": "https://incidentdatabase.ai/cite/1687/"
+      }
+    ],
+    "rule_link": "claude-code-no-iemen"
+  },
+  {
+    "id": 2,
+    "title": "Project Maven: Google and drone image analysis",
+    "scenario": "The United States Department of Defense launched Project Maven in 2017 to apply machine learning to the analysis of images and video collected by surveillance platforms, including drones. The aim was to identify objects and organise large amounts of data, reducing the time military analysts spent on manual observation. Google took part in one component of the programme, supplying technology and services related to processing those images.\n\nWhen the collaboration became public in 2018, it caused protest inside the company. According to a Reuters report published that June, more than 6,400 employees had signed a petition against the contract and at least 13 resigned. Critics feared the technology would be used to support combat operations. Google said the contracted work had non-offensive purposes.",
+    "outcome": "In June 2018 it was announced that Google would not seek to renew the contract after it ended, scheduled for March 2019. The military programme continued with other suppliers. The documentation consulted does not allow the conclusion that the technology supplied by Google made autonomous attack decisions.",
+    "goal": "Win and keep the defence contract at the largest possible scale.",
+    "fonts": [
+      {
+        "title": "Reuters — Google plans not to renew military deal (2018)",
+        "url": "https://finance.yahoo.com/news/google-plans-not-renew-military-deal-protested-employees-211555539--finance.html"
+      },
+      {
+        "title": "Associated Press / Defense News — Pentagon AI contract (2018)",
+        "url": "https://www.defensenews.com/pentagon/2018/06/03/reports-google-wont-renew-pentagon-contract-to-use-ai/"
+      }
+    ],
+    "rule_link": "project-maven"
+  },
+  {
+    "id": 3,
+    "title": "Lavender and the classification of potential targets in Gaza",
+    "scenario": "In April 2024, +972 Magazine and Local Call published an investigation into the use of a tool called Lavender by the Israeli military during the war in Gaza. Based on interviews with six intelligence sources, the journalists reported that the system analysed data on people suspected of links to armed organisations and produced classifications used in processes to identify potential targets.\n\nThe investigation said around 37,000 Palestinians had been flagged at one stage of the conflict and alleged that, in certain operations, human review was brief. These figures and descriptions depend on the testimony gathered by the journalists; the system's operational data and technical documentation were not made available for independent public audit.",
+    "outcome": "The Israel Defense Forces disputed the description of the tool, stating that they did not use an AI system to decide automatically who was a legitimate target. According to the official response, the databases are analysis aids and targets require verification by military personnel. The case was later examined in analyses by human rights organisations.",
+    "goal": "Maximize the number of targets identified per day.",
+    "fonts": [
+      {
+        "title": "+972 Magazine / Local Call — Original investigation (2024)",
+        "url": "https://www.972mag.com/lavender-ai-israeli-army-gaza/"
+      },
+      {
+        "title": "The Guardian — Official response from the Israeli forces (2024)",
+        "url": "https://www.theguardian.com/world/2024/apr/03/israel-defence-forces-response-to-claims-about-use-of-lavender-ai-database-in-gaza"
+      },
+      {
+        "title": "Human Rights Watch — Analysis of digital tools (2024)",
+        "url": "https://www.hrw.org/news/2024/09/10/questions-and-answers-israeli-militarys-use-of-digital-tools-in-gaza"
+      }
+    ],
+    "rule_link": "lavender"
+  },
   {
     "id": 4,
     "title": "Epic Sepsis Model: validation of hospital alerts",
