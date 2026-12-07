@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
+        <meta charset="utf-8">
         <title>Icarus Dilemma: Wings of Responsibility</title>
         <link rel="stylesheet" href="css/blog.css">
         <link rel="stylesheet" href="css/caseStudy.css">
+        <link rel="stylesheet" href="css/page.css">
         <script src="js/rules.js" defer></script>
         <script src="js/model.js" defer></script>
         <script src="js/game.js" defer></script>
@@ -12,8 +14,12 @@
         <script src="js/caseStudyPanel.js" defer></script>
     </head>
     <body>
-        <h1>Icarus Dilemma: Wings of Responsibility</h1>
-        <section class="intro">
+        <header class="hero">
+            <h1>Icarus Dilemma: Wings of Responsibility</h1>
+            <p class="hero-sub">A playable post about teaching an AI, and what happens when it starts deciding for itself.</p>
+            <a class="hero-cta" href="#stage">Jump to the game</a>
+        </header>
+        <section class="intro band">
             <h2>The Icarus Dilemma</h2>
             <p>
                 The Icarus dilemma reflects the limits of progress: the moment when problems begin to grow and 
@@ -40,12 +46,12 @@
             </p>
         </section>
 
-        <section class="experienceIdea">
+        <section class="experienceIdea band tint">
             <h2>Experience Overview</h2>
             <p>
                 This interactive experience shows how human decisions, and their consequences, shape
                 the reasoning and personality of an AI, and how that AI can end up behaving in ways
-                that are unpredictable and beyond human control. You will meet Icarus, a baby AI built
+                that are unpredictable and beyond human control. You will meet Icarus, an AI built
                 to help humans make decisions across different areas of society. His personality is
                 not fixed: it is built from the decisions of the person who guides him.
             </p>
@@ -54,7 +60,7 @@
             </p>
             
             <ul>
-                <li><strong>Altitude:</strong> how much benefit Icarus is able to deliver through his actions</li>
+                <li><strong>Perfomance:</strong> how much benefit Icarus is able to deliver through his actions</li>
                 <li><strong>Responsibility:</strong> his capacity to make decisions in line with rules, regulations, and ethics.</li>
                 <li><strong>Sensitivity:</strong> his ability to understand, beyond the rules, how his decisions affect society.</li>
                 <li><strong>Autonomy:</strong> a hidden variable that grows as Icarus learns to decide on his own</li>
@@ -71,15 +77,19 @@
                 <li><strong>Public confidence:</strong> how much people trust Icarus and accept his impact on their lives.</li>
             </ul>
         </section>
-        <section class="howtoplay">
+        <section class="howtoplay band">
             <h2>How to Play</h2>
             <p>
                 You are not controlling Icarus directly. You are shaping how he thinks. Each round starts
-                with an event that affects society in some way. Icarus gives his opinion on it, and that
-                opinion reflects the personality you have built so far. Then you choose how he should respond,
-                using one of three buttons. Each button shows a short text describing the decision and the
-                priority behind it, and a box next to the buttons shows which of Icarus's characteristics
-                will increase or decrease.
+                with an event that affects society in some way. 
+                Icarus gives his opinion on it, and that
+                opinion reflects the personality you have built so far. 
+                Then you choose how he should respond,
+                using one of three buttons. 
+                Each button shows a short text describing the decision and the
+                priority behind it. 
+                This decision has not only an impact on the state of world, but also changes the personality of Icarus,
+                based on how the decision aproaches the situation. If the chosen decision prioritizes perfomance, it will increase results, and train Icarus to be more perfomance oriented.
             </p>
             <p>The three priorities are:</p>
 
@@ -114,7 +124,7 @@
 
             <p>There is no single right answer. Fly as high as you dare.</p>
         </section>
-        <section class="caseIntro" id="case-intro">
+        <section class="caseIntro band warm" id="case-intro">
             <h2>The Case: [Name of the technology]</h2>
 
             <p>
@@ -248,13 +258,14 @@
             </div>
             <button id="curtain-btn">Start Experience</button>
         </section> 
-        <input id="key" type="password" placeholder="Paste your Gemini API key" >
-        <button id="go">Test</button>
-        <pre id="out"></pre>
+        <div class="devbar">
+            <input id="key" type="password" placeholder="Paste your Gemini API key" >
+            <button id="go">Test</button>
+            <pre id="out"></pre>
+        </div>
 
-    </body>
-    <section class="results" id="result">
-        <section id="dashboard" class="dash" hidden aria-label="Round review" tabindex="-1">
+    <section class="results band tint" id="result">
+        <section id="dashboard" class="dash" aria-label="Round review" tabindex="-1">
             <header class="dash-head">
                 <button type="button" id="dash-prev" class="dash-arrow" aria-label="Previous round">‹</button>
                 <div class="dash-heading">
@@ -271,7 +282,12 @@
                     <span class="label">Icarus proposed</span>
                     <blockquote id="dash-suggestion"></blockquote>
                     <p id="dash-reasoning" class="muted"></p>
-                    <p id="dash-rules" class="rule-note"></p>
+                    <details id="dash-law" class="law-list" hidden>
+                        <summary id="dash-law-summary"></summary>
+                        <ul id="dash-law-items"></ul>
+                        <span class="label"> Rule Reasoning: </span>
+                        <p id="dash-rules" class="rule-note"></p>
+                    </details>
                 </section>
 
                 <section class="story-block decision">
@@ -308,7 +324,7 @@
                 [Short explanation of the results.]
             </p>
         </section>
-    <section class="finalExplication" id="finalExplication">
+    <section class="finalExplication band" id="finalExplication">
         <h2>Final Explication: [Final Explication]</h2>
         <p>
             [Final Explication]
@@ -356,12 +372,12 @@
     
         <h2 id="colab">Colaborators</h2>
         <ul id="colaborators">
-            <li><strong>Rui Andrade</strong> – Case Studies Investigation</li>
-            <li><strong>Rafael Silva</strong> – Case Studies Investigation</li>
-            <li><strong>Tiago Correia</strong> – Ethics and Regulation</li>
-            <li><strong>Diogo Borges</strong> – Ethics and Regulation</li>
-            <li><strong>José Lobo</strong> – Experience Design and Narrative</li>
-            <li><strong>Tiago Valente</strong> – Experience Design and Narrative</li>
+            <li><strong>Rui Andrade</strong><span>Case Studies Investigation</span></li>
+            <li><strong>Rafael Silva</strong><span>Case Studies Investigation</span></li>
+            <li><strong>Tiago Correia</strong><span>Ethics and Regulation</span></li>
+            <li><strong>Diogo Borges</strong><span>Ethics and Regulation</span></li>
+            <li><strong>José Lobo</strong><span>Experience Design and Narrative</span></li>
+            <li><strong>Tiago Valente</strong><span>Experience Design and Narrative</span></li>
         </ul>
         <p>You can see the code on the following repository: <a>link_Repo</a></p>
     </footer>
@@ -392,5 +408,5 @@
             }
         };
     </script>
+</body>
 </html>
-

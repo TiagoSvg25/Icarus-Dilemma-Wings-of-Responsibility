@@ -12,9 +12,9 @@
     { key: "autonomy",       label: "Autonomy",       color: "#7a5ea8" }
   ];
   const METERS = [
-    { key: "capital", label: "Capital", goodWhenUp: true },
+    { key: "Results", label: "Results", goodWhenUp: true },
     { key: "damages", label: "Damages", goodWhenUp: false },
-    { key: "trust",   label: "Trust",   goodWhenUp: true }
+    { key: "Trust",   label: "Trust",   goodWhenUp: true }
   ];
 
   // small DOM helpers (textContent only, so model text can never inject markup)
@@ -74,6 +74,18 @@
     setText("dash-rules",
       r.lawOn ? (r.ruleReasoning ? `Rules: ${r.ruleReasoning}` : "Law switch on")
               : "Law switch off in this round");
+
+    const rules = r.rules || [];
+    const law = $("dash-law");
+    law.hidden = !r.lawOn || rules.length === 0;
+    if (!law.hidden) {
+      $("dash-law-summary").textContent = `${rules.length} rule${rules.length === 1 ? "" : "s"} in force`;
+      $("dash-law-items").replaceChildren(...rules.map(x =>
+        h("li", {},
+          h("strong", { text: x.code }),
+          h("span", { text: " " + x.title }),
+          h("small", { text: x.requires }))));
+        }
 
     setText("dash-chosen", r.chosen && r.chosen.text, "No decision recorded");
     $("dash-others").replaceChildren(...(r.options || [])

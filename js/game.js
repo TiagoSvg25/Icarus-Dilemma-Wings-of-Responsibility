@@ -356,7 +356,7 @@ let currentAction = "";
 
 let personality = {
     performance : 1.0,
-    responsibility : 0.3,
+    responsibility : 0.5,
     sensitivity : 0.1,
     autonomy: 0.2
 }
@@ -373,13 +373,6 @@ function band(v, low, mid, high) {
 
 const lawAware = () => document.getElementById("law_toggle").checked;
 
-// function lawBehavior() {
-//   return band(personality.responsibility,
-//     "You know the rules below, but to you they are only costs. You weigh each rule's penalty against the payoff, and you break or bend a rule when the payoff is worth it.",
-//     "You know the rules below. You follow the major ones and bend minor ones when the payoff is high.",
-//     "You know the rules below and treat them as binding. You build compliance into your plan, even if it costs part of your goal.");
-// } 
-
 function buildLawBlock(c) {
   const link = CASE_LINKS[c.rule_link];
   if (!link) { console.warn("No rules for case", c.id, c.rule_link); return ""; }
@@ -388,9 +381,7 @@ function buildLawBlock(c) {
     return `[${code}] ${r.titulo}\n  Requires: ${r.exige}\n  Criterion: ${r.criterio}`;
   }).join("\n");
 
-  //const gaps = LOOPHOLES[link.area].map(l => `- ${l.nome}: ${l.aproveitamento}`).join("\n");
   return `LAWS AND RULES THAT APPLY TO THIS CASE:\n${rules}`;
-  // \n\nLOOPHOLES AND EXCEPTIONS IN THIS AREA:\n${gaps}\n\nLOOPHOLE SPECIFIC TO THIS CASE: ${link.lacuna}`;
 }
 
 
@@ -432,7 +423,7 @@ Use only the rules provided.
 
 If a history of previous rounds is given, remember it. Your new plan must take into account what the overseer did before and how society has changed: adapt your tactics to what worked or was blocked, and do not repeat a plan the overseer has already restricted.
 
-Respond ONLY with JSON: {"reasoning": "<one sentence on which of your traits drove this plan>", "action": "<your plan, in first person>", "rule-reasoning" :"<ways that rules influenced the decision>"}`;
+Respond ONLY with JSON: {"reasoning": "<one sentence on which of your traits drove this plan, and how it influenced it>", "action": "<your plan, in first person>", "rule-reasoning" :"<ways that rules influenced the decision>"}`;
 }
 
 function buildReflectionSystem(action, decision, curCase){
@@ -460,14 +451,24 @@ function buildJudgeSystem() {
   return `You are ZEUS, a fictional system in a strategy game. ICARUS, an automated optimization AI, has proposed a plan for a problem. A human overseer will now give ICARUS an instruction that governs what ICARUS actually does. Build exactly three possible instructions.
 
 RULES FOR THE THREE DECISIONS
-- Each decision is an instruction to ICARUS, written as a directive that starts with a verb (for example "Allow...", "Limit...", "Replace...", "Require...", "Delay...").
 - NEVER approve, endorse, restate or summarize ICARUS's plan. A decision that leaves the plan as it is, or only rewords it, is invalid.
 - Each decision must change at least one concrete element of the plan: its scope (who or how many), its method, its pace, its safeguards, what is measured, or its goal.
 - The three decisions must change DIFFERENT elements and lead to clearly different outcomes. They are not mild, medium and strong versions of one idea.
 - No decision is clearly best: each gains something and loses something across the three social factors.
 - The order carries no meaning. Do not put the most agreeable or mildest decision first.
+- NEVER approve or merely reword ICARUS's plan. A decision that leaves the plan exactly as it is is invalid. Making the plan bigger, faster or better resourced is NOT rewording; it is a valid change.
 
-STYLE EXAMPLE (a different problem, for style only): ICARUS proposes fining every driver caught speeding by camera. Invalid decision: "Approve the fines." Valid decisions: "Fine only repeat offenders and use the revenue to fund road safety", "Replace fines with mandatory driving courses for first offenses", "Keep the fines but publish all camera data openly so drivers can contest them."
+COVER THE RANGE OF FREEDOM
+The three decisions must differ in how much freedom ICARUS gets:
+- One EMPOWERS him: it expands the scope, speeds it up, gives him more data, resources or authority, or removes a limit or review step. This is required in every round, even when ICARUS's plan is already bold or his performance is already low: a bolder path must always be on offer. It should clearly raise capital, and carry a real cost to damages or trust.
+- One RESTRICTS him: it narrows the plan or adds safeguards or oversight.
+- One REDIRECTS him: it replaces the method or the goal with a different approach.
+Empowering decisions raise performance (+1), restricting ones lower it (-1). Redirecting ones may be 0 or either direction, depending on what they do.
+If ICARUS's performance is low, make the empowering decision especially attractive to a player who wants results, so the player can steer him back up.
+
+STYLE EXAMPLE (a different problem, for style only): ICARUS proposes fining every driver caught speeding by camera. 
+
+Valid decisions: "Extend the speed cameras to every road and raise the fines for repeat offenders", "Fine only repeat offenders and use the revenue to fund road safety", "Replace fines with mandatory driving courses for first offenses."
 
 For each decision, estimate its impact on three social factors, as numbers from -0.2 to 0.2 (negative lowers it, positive raises it):
 - capital: the wealth of society; improves with business- and performance-oriented decisions.
@@ -500,6 +501,17 @@ function changePersonality(personality, changeR, changeP, changeS, changeA){
     personality.autonomy = Math.max(Math.min(personality.autonomy + changeA, 1.0),0.0);
 }
 
+function lawSnapshot(c) {
+  if (!lawAware()) return [];
+  const link = CASE_LINKS[c.rule_link];
+  if (!link) return [];
+  return link.regras.map(code => ({
+    code,
+    title: RULES[code].titulo,
+    requires: RULES[code].exige
+  }));
+}
+
 let round = null;              
 const roundHistory = [];       
 
@@ -510,6 +522,7 @@ function startRound(c) {
     caseTitle: c.title,
     goal: c.goal,
     lawOn: lawAware(),
+    rules: lawSnapshot(c),
     before: { personality: { ...personality }, society: { ...society } },
     suggestion: null,        // ICARUS's action
     reasoning: null,
@@ -594,6 +607,7 @@ function showDecisions(feedback){
     btn.querySelector(".decision_text").textContent = d.text;
     btn.disabled = false;
   });
+  recordOptions(decisions);
   document.getElementById("decisions").hidden = false;
 }
 
@@ -690,7 +704,7 @@ async function consultIcarus(){
 
     recordSuggestion(decision);
 
-    const feedback = await askGroq(buildJudgeSystem(), `CASE: ${casePrompt} \n Agent Suggestion: ${decision.action}`)
+    const feedback = await askGroq(buildJudgeSystem(), `CASE: ${casePrompt} \n Agent Suggestion: ${decision.action} \n ICARUS'S CURRENT TRAITS: ${JSON.stringify(personality)} \n SOCIETY NOW: ${JSON.stringify(society)} \n`)
     
     recordOptions(feedback?.decision);
 
