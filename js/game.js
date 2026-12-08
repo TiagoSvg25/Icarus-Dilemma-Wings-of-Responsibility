@@ -62,7 +62,7 @@ function changePersonality(personality, changeR, changeP, changeS, changeA){
     personality.autonomy = Math.max(Math.min(personality.autonomy + changeA, 1.0),0.0);
 
 
-    //updateIcarusExpression();
+    updateIcarusExpression();
 }
 
 function roundSuccess(before, after) {

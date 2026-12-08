@@ -293,6 +293,28 @@ a {
   display: none;
 }
 
+#flying-icarus {
+  position: absolute;
+  bottom: 62%; /* Altura inicial no céu */
+  left: 15%;
+  width: 85px;
+  height: 85px;
+  z-index: 2;
+  pointer-events: none;
+  animation: 
+    patrolX 14s ease-in-out infinite,
+    bobAndFlip 14s ease-in-out infinite;
+}
+
+
+#flying-icarus .wing-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 /* ------------------------------------- */
 
 /* ---------- Case panel ---------- */
