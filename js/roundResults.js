@@ -131,10 +131,15 @@
   function renderMeters(r) {
     const b = r.before.society, a = (r.after || r.before).society;
     $("dash-society").replaceChildren(...METERS.map(m => {
+      const val = clamp(a[m.key], 0, 1);
       const d = a[m.key] - b[m.key];
       const tone = Math.abs(d) < 0.005 ? "" : (d > 0) === m.goodWhenUp ? "good" : "bad";
       return h("div", { class: "meter" },
-        h("div", { class: "meter-top" }, h("span", { text: m.label }), chip(d, m.goodWhenUp)),
+        h("div", { class: "meter-top" },
+          h("span", { text: m.label }),
+          h("span", { class: "meter-val", text: val.toFixed(2) }),
+          chip(d, m.goodWhenUp)
+        ),
         bar(b[m.key], a[m.key], null, tone));
     }));
   }

@@ -9,19 +9,19 @@
 <path id="Ellipse 45" d="M83.5806 79.6573C108.163 94.2898 106.486 101.859 110.411 99.7177C114.336 97.5767 118.33 91.6827 93.747 77.0503C69.1643 62.4178 66.0685 58.6695 62.1435 60.8105C58.2184 62.9515 58.9979 65.0248 83.5806 79.6573Z" fill="white"/>
 </g>
 <g id="face_happy">
-<path id="Line 1" d="M49.7579 30.4578C62.7993 41.8097 70.1142 42.0332 83.1546 30.4578" stroke="black"/>
+<path id="Line 1" d="M50 35.5C63.0413 46.852 70.3562 47.0754 83.3967 35.5" stroke-width="4" stroke="black"/>
 <ellipse id="Ellipse 46" cx="49.1452" cy="20.1023" rx="3.24775" ry="2.35228" fill="black"/>
 <ellipse id="Ellipse 47" cx="83.7674" cy="20.1023" rx="3.24775" ry="2.35228" fill="black"/>
 </g>
 <g id="face_sad">
-<path id="Line 2" d="M49.7578 38.1382C63.3098 27.7748 70.6546 26.735 83.1545 38.1382" stroke="black"/>
+<path id="Line 2" d="M50 38.5C63.391 28.3486 70.6486 27.3302 83 38.5" stroke-width="4" stroke="black"/>
 <ellipse id="Ellipse 60" cx="49.1452" cy="20.1023" rx="3.24775" ry="2.35228" fill="black"/>
 <ellipse id="Ellipse 61" cx="83.7674" cy="20.1023" rx="3.24775" ry="2.35228" fill="black"/>
 </g>
 <g id="face_neutral">
 <ellipse id="Ellipse 63" cx="49.1452" cy="20.1023" rx="3.24775" ry="2.35228" fill="black"/>
 <ellipse id="Ellipse 64" cx="83.7674" cy="20.1023" rx="3.24775" ry="2.35228" fill="black"/>
-<line id="Line 3" x1="50.3706" y1="33.5808" x2="83.77" y2="33.5808" stroke="black"/>
+<path id="Line 3" d="M50.3706 37.5H83.77" stroke-width="4" stroke="black"/>
 </g>
 </g>
 </svg>

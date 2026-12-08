@@ -31,7 +31,7 @@ html { scroll-behavior: smooth; }
   color: var(--pg-ink);
 }
 .band.tint { background: var(--pg-sky-soft); }
-.band.warm { background: var(--pg-wax); }
+.band.warm { background: var(--pg-sky-soft); }
 
 .band > h2 {
   float: left;

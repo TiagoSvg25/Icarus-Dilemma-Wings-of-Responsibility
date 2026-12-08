@@ -68,16 +68,23 @@ async function callCityScenario(){
     document.getElementById("case-decision").classList.remove("active");
     document.getElementById("case-story").classList.add("active");
 
+    const completedRounds = 11 - roundsRemaining;
+
+    if (typeof updateCityBuilding === "function") {
+        updateCityBuilding(society.capital, society.damages);
+        if (typeof growCrowd === "function"){
+            growCrowd(completedRounds, society.trust);
+        }
+        dynamicStickmans(society.trust);
+    }
+
+
     if (typeof resetIcarusSession === "function") resetIcarusSession();
 
     const city = document.getElementById("city");
     city.classList.add("is-open");
 
-    if (typeof updateCityBuilding === "function") {
-        updateCityBuilding(society.capital, society.damages);
-    }
-
-
+    
     curtainsMovement();
     
 

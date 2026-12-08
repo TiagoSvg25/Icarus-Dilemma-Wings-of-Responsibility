@@ -269,7 +269,6 @@ async function chooseDecision(id, autonomous = false) {
   }*/
 
   callCityScenario(); 
-  showVariablesValues();
 }
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

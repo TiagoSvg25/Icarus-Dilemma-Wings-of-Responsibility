@@ -1,6 +1,9 @@
 const frameWidth = 2250;
 const frameHeight = 1484;
 let unlockedCapitalLevel = 1;
+let neutralTrust = 0.2;
+const extraCitizenPositions = [38, 62, 31, 69, 24];
+let lastSpawnRound = 0;
 
 const progressBuildings = [
     {id: "crane_01", x: 1105, y: 990, w: 369.11, h: 447.37, src: "assets/city/progressBuildings/crane_01.png", level: 1, layer: "middle"},
@@ -25,8 +28,8 @@ const ruinBuildings = [
     {id: "rfbg_02", x: 933, y: 1227, w: 257.46, h: 210.96, src: "assets/city/ruinBuildings/rfbg_02.png", level: 1, layer: "front", replace:"fbg_06"},
     {id: "rmbg_02", x: 1671, y: 1056, w: 200.08, h: 384.96, src: "assets/city/ruinBuildings/rmbg_02.png", level: 1, layer: "middle", replace:"mbg_02"},
     {id: "rbg_01", x: 1655, y: 775, w: 151.88, h: 661.56, src: "assets/city/ruinBuildings/rbg_01.png", level: 1, layer: "back", replace:"bg_04"},
-    {id: "rcrane1", x: 1326, y: 1047.92, w: 38.4, h: 401.54, src: "assets/city/ruinBuildings/rcrane1.png", level: 1, layer: "middle", replace:"crane"},
-    {id: "rcrane2", x: 1202, y: 1089, w: 244.83, h: 69.36, src: "assets/city/ruinBuildings/rcrane2.png", level: 1, layer: "middle", replace:"crane"},
+    {id: "rcrane1", x: 1326, y: 1047.92, w: 38.4, h: 401.54, src: "assets/city/ruinBuildings/rcrane1.png", level: 1, layer: "middle", replace:"crane_01"},
+    {id: "rcrane2", x: 1202, y: 1089, w: 244.83, h: 69.36, src: "assets/city/ruinBuildings/rcrane2.png", level: 1, layer: "middle", replace:"crane_01"},
     {id: "rmbg_06", x: 918, y: 551, w: 299.5, h: 886.38, src: "assets/city/ruinBuildings/rmbg_06.png", level: 2, layer: "middle", replace:"mbg_06"},
     {id: "rmbg_05", x: 1989, y: 1159, w: 193, h: 278.31, src: "assets/city/ruinBuildings/rmbg_05.png", level: 2, layer: "middle", replace:"mbg_05"},
     {id: "rbg_09", x: 601, y: 650, w: 146.23, h: 790, src: "assets/city/ruinBuildings/rbg_09.png", level: 2, layer: "back", replace:"bg_09"},
@@ -86,21 +89,19 @@ const frontBuildings = [
     {id: "bank_01", x: 619.65, y: 1344.03, w: 182.38, h: 92.93, src: "assets/city/frontBuildings/bank_01.png"}
 ]
 
+const stickmanCharacteristics = [
+    {"position": 45, "tolerance": 0, "color": "", "face": "neutral"},
+    {"position": 50, "tolerance": 0, "color": "", "face": "neutral"}, 
+    {"position": 55, "tolerance": 0, "color": "", "face": "neutral"},
+]
+
+
+
 const buildingElements = {}
 const crowdElement = document.getElementById("crowd")
 const citizenTemplate = document.getElementById("citizen-template")
-const crowdPositions = [20, 50, 80]
 const buildingOffsetY = 8;
 
-function drawStickmans(crowdPositions){
-    crowdPositions.forEach( position => {
-        const citizen = citizenTemplate.content.firstElementChild.cloneNode(true);
-        citizen.style.left = position + "%";
-        citizen.style.bottom = "2%";
-        crowdElement.appendChild(citizen);
-    })
-}
-    
 
 function buildingLayer(buildingList, containerId){
     const layerContainer = document.getElementById(containerId)
@@ -161,6 +162,8 @@ const replaceMap = {};
 [...progressBuildings, ...ruinBuildings].forEach(b => {
     if (b.replace) replaceMap[b.id] = b.replace;
 });
+const ruinLevels = {};
+ruinBuildings.forEach(r => { ruinLevels[r.id] = r.level; });
 
 const progressIds = new Set(progressBuildings.map(b => b.id));
 
@@ -238,7 +241,7 @@ function updateCityBuilding(capital, damages){
             });
 
             activeRuins.forEach(ruinId => {
-                if (getRootLot(ruinId) === rootLot) {
+                if (getRootLot(ruinId) === rootLot && ruinLevels[ruinId] < building.level) {
                     showBuildings(ruinId, false);
                     activeRuins.delete(ruinId);
                 }
@@ -250,9 +253,102 @@ function updateCityBuilding(capital, damages){
     }
 }
 
+
+function changeFaceReaction(stickman, localTrust){
+    let face = "neutral";
+    if (localTrust < 0.17) face = "sad";
+    else if (localTrust > 0.25) face = "happy";
+
+    stickman.face = face;
+    if (stickman.element) {
+        stickman.element.classList.remove("happy", "neutral", "sad");
+        stickman.element.classList.add(face);
+    }
+}
+
+function getHeadColor(localTrust){
+    const t = Math.max(0, Math.min(1, localTrust));
+
+    if (t < 0.17){
+        const ratio = (0.17 - t) / 0.17;
+        const hue = 28 - ratio * 28;
+        const sat = 90 + ratio * 6;
+        const light = 50 - ratio * 8;
+        return `hsl(${hue.toFixed(0)}, ${sat.toFixed(0)}%, ${light.toFixed(0)}%)`;
+    }
+
+    if (t <= 0.23){
+        return "hsl(215, 25%, 90%)";
+    }
+
+    const ratio = Math.min(1, (t - 0.23) / 0.37);
+    const hue = 85 + ratio * 70;
+    const sat = 78 + ratio * 10;
+    const light = 50 - ratio * 10;
+    return `hsl(${hue.toFixed(0)}, ${sat.toFixed(0)}%, ${light.toFixed(0)}%)`;
+}
+
+function changeStickmansColor(stickman,localTrust){
+    const color = getHeadColor(localTrust);
+    stickman.color = color;
+    if (stickman.element){
+        stickman.element.style.color = color;
+    }
+}
+
+
+function dynamicStickmans(trust){
+    stickmanCharacteristics.forEach(stickman => {
+        const adjustedTrust = trust + stickman.tolerance;
+        changeStickmansColor(stickman, adjustedTrust);
+        changeFaceReaction(stickman, adjustedTrust);
+    });
+}
+
+function defineTolerance(){
+    return (Math.random() * 0.12) - 0.06;
+}
+
+
+function renderStickman(stickman) {
+    if (stickman.tolerance === 0) {
+        stickman.tolerance = defineTolerance();
+    }
+    const citizen = citizenTemplate.content.firstElementChild.cloneNode(true);
+    citizen.style.left = stickman.position + "%";
+    citizen.style.bottom = "2%";
+    crowdElement.appendChild(citizen);
+    stickman.element = citizen;
+}
+
+function drawStickmans(stickmanCharacteristics) {
+    stickmanCharacteristics.forEach(stickman => renderStickman(stickman));
+    dynamicStickmans(neutralTrust);
+}
+
+function growCrowd(completedRounds, currentTrust) {
+    if (completedRounds === lastSpawnRound) return;
+    if (completedRounds % 2 !== 0) return;
+    if (extraCitizenPositions.length === 0) return;
+
+    lastSpawnRound = completedRounds;
+
+    const newStickman = {
+        position: extraCitizenPositions.shift(),
+        tolerance: 0,
+        color: "",
+        face: "neutral"
+    };
+
+    stickmanCharacteristics.push(newStickman);
+    renderStickman(newStickman);
+    dynamicStickmans(currentTrust);
+}
+
+
 buildingLayer(backBuildings, "back_layer");
 buildingLayer(middleBuildings, "middle_layer");
 buildingLayer(frontBuildings, "front_layer");
-drawStickmans(crowdPositions);
+drawStickmans(stickmanCharacteristics);
 initDynamicBuildings(progressBuildings);
 initDynamicBuildings(ruinBuildings);
