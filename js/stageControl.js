@@ -59,9 +59,9 @@ function validateAndUnlockKey(){
 
 async function callCityScenario(){
     if (cityScenario) return;
+    cityScenario = true;
 
     curtainsMovement();
-            
     await sleepTimeout(2000);
 
     casePanel.classList.remove("is-open");
@@ -79,11 +79,10 @@ async function callCityScenario(){
 
 
     curtainsMovement();
-    btn.textContent = "Close";
-    cityScenario = false;
+    
 
     await sleepTimeout(5000);
-    city.classList.remove("is-open");
+    
 
     curtainsMovement();
 
@@ -91,6 +90,10 @@ async function callCityScenario(){
             
     await sleepTimeout(2000);
 
+    btn.textContent = "Close";
+    
+    cityScenario = false;
+    city.classList.remove("is-open");
     roundsRemaining -= 1;
 
     if (roundsRemaining <= 0) {

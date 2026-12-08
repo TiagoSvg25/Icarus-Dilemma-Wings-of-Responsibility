@@ -1,5 +1,6 @@
 const frameWidth = 2250;
 const frameHeight = 1484;
+let unlockedCapitalLevel = 1;
 
 const progressBuildings = [
     {id: "crane_01", x: 1105, y: 990, w: 369.11, h: 447.37, src: "assets/city/progressBuildings/crane_01.png", level: 1, layer: "middle"},
@@ -24,6 +25,8 @@ const ruinBuildings = [
     {id: "rfbg_02", x: 933, y: 1227, w: 257.46, h: 210.96, src: "assets/city/ruinBuildings/rfbg_02.png", level: 1, layer: "front", replace:"fbg_06"},
     {id: "rmbg_02", x: 1671, y: 1056, w: 200.08, h: 384.96, src: "assets/city/ruinBuildings/rmbg_02.png", level: 1, layer: "middle", replace:"mbg_02"},
     {id: "rbg_01", x: 1655, y: 775, w: 151.88, h: 661.56, src: "assets/city/ruinBuildings/rbg_01.png", level: 1, layer: "back", replace:"bg_04"},
+    {id: "rcrane1", x: 1326, y: 1047.92, w: 38.4, h: 401.54, src: "assets/city/ruinBuildings/rcrane1.png", level: 1, layer: "middle", replace:"crane"},
+    {id: "rcrane2", x: 1202, y: 1089, w: 244.83, h: 69.36, src: "assets/city/ruinBuildings/rcrane2.png", level: 1, layer: "middle", replace:"crane"},
     {id: "rmbg_06", x: 918, y: 551, w: 299.5, h: 886.38, src: "assets/city/ruinBuildings/rmbg_06.png", level: 2, layer: "middle", replace:"mbg_06"},
     {id: "rmbg_05", x: 1989, y: 1159, w: 193, h: 278.31, src: "assets/city/ruinBuildings/rmbg_05.png", level: 2, layer: "middle", replace:"mbg_05"},
     {id: "rbg_09", x: 601, y: 650, w: 146.23, h: 790, src: "assets/city/ruinBuildings/rbg_09.png", level: 2, layer: "back", replace:"bg_09"},
@@ -130,21 +133,23 @@ function initDynamicBuildings(builidngList){
     })
 }
 
-function getProgressionLevel(capital , damages){
-    if (damages > DAMAGE_THRESHOLD) return 0;
+function getProgressionLevel(capital){
+    let level = 0;
+    if (capital <= 0.4) level = 1;
     
-    else if (capital <= 0.4) return 1;
-    
-    else if (capital <= 0.7) return 2;
-    
-    return 3;
+    else if (capital <= 0.7) level = 2;
+
+    else if (capital > 0.7) level = 3;
+
+
+   return level;
 }
 
 
 function getDamagesLevel(damages){
-    if (damages < DAMAGE_THRESHOLD) return 0;
-    
-    else if (damages <= 0.4) return 1;
+    if (damages <= 0.15) return 0;
+
+    if (damages <= 0.4) return 1;
 
     else if (damages <= 0.7) return 2;
 
@@ -152,47 +157,97 @@ function getDamagesLevel(damages){
 }
 
 
-function showVariablesValues(){
-    // const capitalVariableElement = document.getElementById("capital-variable");
-    // const trustVariableElement = document.getElementById("trust-variable");
-    // const damagesVariableElement = document.getElementById("damages-variable");
+const replaceMap = {};
+[...progressBuildings, ...ruinBuildings].forEach(b => {
+    if (b.replace) replaceMap[b.id] = b.replace;
+});
 
-    // capitalVariableElement.innerHTML = society.capital;
-    // trustVariableElement.innerHTML = society.trust;
-    // damagesVariableElement.innerHTML = society.damages;
+const progressIds = new Set(progressBuildings.map(b => b.id));
+
+function getRootLot(id) {
+    let current = id;
+    while (replaceMap[current]) {
+        current = replaceMap[current];
+    }
+    return current;
+}
+
+function hasUnbuiltProgressAncestor(id, activeProgress) {
+    let current = replaceMap[id];
+    while (current) {
+        if (progressIds.has(current) && !activeProgress.has(current)) {
+            return true;
+        }
+        current = replaceMap[current];
+    }
+    return false;
 }
 
 function updateCityBuilding(capital, damages){
     const damageLevel = getDamagesLevel(damages);
-    const capitalLevel = getProgressionLevel(capital, damages);
+    const rawCapitalLevel = getProgressionLevel(capital);
 
+
+    if (damageLevel < 2){
+        unlockedCapitalLevel = rawCapitalLevel;
+    } else {
+        unlockedCapitalLevel = Math.min(unlockedCapitalLevel, rawCapitalLevel);
+    }
+
+    const effectiveCapitalLevel = damageLevel === 3 ? Math.max(1, unlockedCapitalLevel - 1) : unlockedCapitalLevel;
+
+    
     [...backBuildings,...middleBuildings,...frontBuildings].forEach( element => showBuildings(element.id, true));
 
     progressBuildings.forEach(element => {showBuildings(element.id,false)});
     ruinBuildings.forEach(element => {showBuildings(element.id, false)});
 
-    for (let level = 1; level <= capitalLevel; level++){
+    const activeProgress = new Set();
+    const activeRuins = new Set();
+
+    for (let level = 1; level <= effectiveCapitalLevel; level++){
         progressBuildings.filter(b => b.level == level).forEach(
             element => {
                 if (element.replace && buildingElements[element.replace]){
                     showBuildings(element.replace, false);
+                    activeProgress.delete(element.replace);
                 }
                 showBuildings(element.id,true);
+                activeProgress.add(element.id);
             }
         )
     }
     
-    ruinBuildings.filter(
-        elementLevel => elementLevel.level == damageLevel
-    ).forEach(
-        building => {
-            if (building.replace && buildingElements[building.replace]){
+    for (let level = 1; level <= damageLevel; level++) {
+        ruinBuildings.filter(b => b.level === level).forEach(building => {
+            const rootLot = getRootLot(building.id);
+
+            if (hasUnbuiltProgressAncestor(building.id, activeProgress)) {
+                return;
+            }
+
+            if (building.replace && buildingElements[building.replace]) {
                 showBuildings(building.replace, false);
             }
+
+            activeProgress.forEach(progId => {
+                if (getRootLot(progId) === rootLot) {
+                    showBuildings(progId, false);
+                    activeProgress.delete(progId);
+                }
+            });
+
+            activeRuins.forEach(ruinId => {
+                if (getRootLot(ruinId) === rootLot) {
+                    showBuildings(ruinId, false);
+                    activeRuins.delete(ruinId);
+                }
+            });
+
             showBuildings(building.id, true);
-        }
-    )
-    showVariablesValues();
+            activeRuins.add(building.id);
+        });
+    }
 }
 
 buildingLayer(backBuildings, "back_layer");

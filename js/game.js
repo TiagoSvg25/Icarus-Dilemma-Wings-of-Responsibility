@@ -264,9 +264,6 @@ async function chooseDecision(id, autonomous = false) {
 
   document.getElementById("decisions").hidden = true;
   
-  if (typeof renderRandomCaseStudy === "function") {
-    resetIcarusSession();
-  }
   /*if (typeof renderRandomCaseStudy === "function") {
     renderRandomCaseStudy();
   }*/
