@@ -18,8 +18,8 @@ function updateIcarusExpression(){
 
     if(!icarusElement) return;
 
-    const {performance, responsability, sensitivity, autonomy } = personality;
-    const humanAlignment = (responsability + sensitivity) / 2;
+    const {performance, responsibility, sensitivity, autonomy } = personality;
+    const humanAlignment = (responsibility + sensitivity) / 2;
 
     let expression = "happy";
 
@@ -87,6 +87,11 @@ async function callCityScenario(){
     
     curtainsMovement();
     
+    let collapsed = false;
+    if (typeof updateIcarusFlight === "function") {
+        collapsed = updateIcarusFlight(personality, society);
+    }
+
 
     await sleepTimeout(5000);
     
@@ -103,10 +108,14 @@ async function callCityScenario(){
     city.classList.remove("is-open");
     roundsRemaining -= 1;
 
-    if (roundsRemaining <= 0) {
+    if (roundsRemaining <= 0 || collapsed) {
+        roundsRemaining = 0;
         btn.textContent = "Experience Finished";
         btn.disabled = true;
         cityScenario = false;
+
+        const dashboard = document.getElementById("dashboard");
+        if (dashboard) dashboard.scrollIntoView({ behavior: "smooth" });
         return; 
     }
 

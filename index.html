@@ -6,6 +6,7 @@
         <link rel="stylesheet" href="css/blog.css">
         <link rel="stylesheet" href="css/caseStudy.css">
         <link rel="stylesheet" href="css/page.css">
+        <link rel="stylesheet" href="css/icarus.css">
         <script src="js/rules.js" defer></script>
         <script src="js/model.js" defer></script>
         <script src="js/caseStudies.js" defer></script>
@@ -14,6 +15,7 @@
         <script src="js/roundResults.js" defer></script>
         <script src="js/cityBuilding.js" defer></script>
         <script src="js/caseStudyPanel.js" defer></script>
+        <script src="js/icarusFlight.js" defer></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
         <script src="js/stageControl.js" defer></script>
     </head>
@@ -174,13 +176,14 @@
             <div id="stage">
                 <div id="scene">
                     <div id="city">
-                        <img class="layer" src="assets/city/sky.png" alt="">
-                        <img class="layer" src="assets/city/sun.png" alt="">
+                        <img id="city-sky" class="layer" src="assets/city/sky.png" alt="">
+                        <img id="city-sun" class="layer" src="assets/city/sun.png" alt="">
 
                         <div id="flying-icarus" class="balanced">
-                            <img class="wing-frame frame-open" src="assets/city/Icarus/FlyIcarus1.png" alt="">
-                            <img class="wing-frame frame-closed" src="assets/city/Icarus/FlyIcarus2.png" alt="">
+                            <img id="icarus-sprite" src="assets/city/Icarus/FlyIcarus1.svg" alt="Icarus">
                         </div>
+
+                        <div id="feathers-layer"></div>
 
                         <div id="back_layer"></div>
                         <div id="middle_layer"></div>

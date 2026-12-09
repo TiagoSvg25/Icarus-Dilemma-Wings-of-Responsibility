@@ -1,0 +1,29 @@
+#city #flying-icarus,
+#city #flying-icarus.balanced {
+    position: absolute !important;
+    top: auto !important;
+    right: auto !important;
+    left: 50% !important;
+    bottom: 38%;
+    width: 80px !important;
+    height: 80px !important;
+    pointer-events: none;
+    z-index: 3;
+    will-change: transform, bottom;
+}
+
+#city #flying-icarus img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+    display: block;
+}
+
+#city #feathers-layer .falling-feather {
+    position: absolute !important;
+    width: 15px !important;
+    height: 15px !important;
+    object-fit: contain !important;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
