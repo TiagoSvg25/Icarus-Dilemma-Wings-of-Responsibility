@@ -171,8 +171,6 @@
         </section>
 
         <section id="stage-section" class="game">
-            <label><input type="checkbox" id="law_toggle"> Apply Laws </label>
-            <button id="curtain-btn" disabled>Enter API Key to Start</button>
             <div id="stage">
                 <div id="scene">
                     <div id="city">
@@ -299,14 +297,33 @@
                 <img id="left-column" src="assets/stageAssets/leftColumn.png" alt="">
                 <img id="right-column" src="assets/stageAssets/rightColumn.png" alt="">
                 <img id="stage-top" src="assets/stageAssets/stageTop.png" alt=""> 
+
+
+                <div id="stage-lock" role="button" tabindex="0" aria-label="Enter API key to unlock">
+                    <img id="stage-lock-img" src="assets/icons/Lock.png" alt="Locked">
+                </div>
+                <button id="curtain-btn" disabled>Start Experience</button>
+
+                <div id="law-control" class="law-control">
+                    <label class="law-switch" for="law_toggle">
+                        <input type="checkbox" id="law_toggle">
+                        <img src="assets/icons/lawIcon.png" alt="Law icon" class="law-icon">
+                        <span class="law-label-text">Apply Laws</span>
+                        <span class="law-toggle-track" aria-hidden="true"></span>
+                    </label>
+
+                    <div class="law-info">
+                        <button type="button" class="law-info-btn" aria-label="What does Apply Laws do?">i</button>
+                        <div class="law-tooltip" role="tooltip">
+                            <strong>Regulatory Guardrails</strong>
+                            <p>When active, legal and ethical rules constrain Icarus's actions and penalize harmful decisions during the simulation.</p>
+                        </div>
+                    </div>
+                </div>
+                <!--<label><input type="checkbox" id="law_toggle"> Apply Laws </label>-->
             </div>
         </section> 
-        <div class="devbar">
-            <input id="key" type="password" placeholder="Paste your Gemini API key" >
-            <button id="go">Test</button>
-            <pre id="out"></pre>
-        </div>
-
+        
     <section class="results band tint" id="result">
         <section id="dashboard" class="dash" aria-label="Round review" tabindex="-1">
             <header class="dash-head">

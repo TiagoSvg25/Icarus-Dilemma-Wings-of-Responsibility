@@ -261,13 +261,258 @@ a {
 }
 
 
-#curtain-btn {
-  margin-top: 1rem;
-  padding: 10px 24px;
-  font-size: 16px;
-  cursor: pointer;
+#stage #stage-lock {
+    position: absolute;
+    top: 47%;
+    left: 52%;
+    transform: translate(-50%, -50%);
+    width: 95px;
+    height: auto;
+    z-index: 46;
+    cursor: pointer;
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55));
+    user-select: none;
 }
 
+#stage #stage-lock img {
+    width: 100%;
+    height: auto;
+    display: block;
+    pointer-events: none;
+}
+
+#stage #curtain-btn {
+    position: absolute;
+    top: 47%;
+    left: 52%;
+    transform: translate(-50%, -50%);
+    z-index: 45;
+    margin: 0;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #2b1810;
+    background: linear-gradient(180deg, #fff8e7 0%, #f1dfb6 100%);
+    border: 2px solid #c89b3c;
+    border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.2s ease, opacity 0.3s ease, visibility 0.3s ease, top 0.35s ease, bottom 0.35s ease;
+}
+
+#stage #curtain-btn:hover:not(:disabled) {
+    transform: translate(-50%, -52%) scale(1.03);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 16px rgba(232, 185, 73, 0.45);
+}
+
+#stage #curtain-btn:disabled {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.88);
+}
+
+#stage:has(#case-panel.is-open, #city.is-open) #curtain-btn,
+#stage-section:fullscreen #curtain-btn {
+    top: auto;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    padding: 9px 20px;
+    font-size: 0.9rem;
+}
+
+
+/*----- Law -------------- */
+
+#stage #law-control {
+    position: absolute;
+    top: 58%;
+    left: 52%;
+    transform: translate(-50%, -44%) scale(0.92);
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: rgba(30, 18, 14, 0.92);
+    border: 1.5px solid rgba(200, 155, 60, 0.55);
+    border-radius: 999px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.28s ease, visibility 0.28s ease, transform 0.28s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#stage:has(#curtain-btn:not(:disabled)) #law-control,
+#stage #law-control.is-revealed {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+#stage #law-control:has(#law_toggle:checked) {
+    border-color: #e8b949;
+    background: rgba(48, 29, 19, 0.96);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 12px rgba(232, 185, 73, 0.28);
+}
+
+/* Desaparece completamente quando a experiência começa */
+#stage.experience-started #law-control,
+#stage:has(#case-panel.is-open, #city.is-open) #law-control,
+#stage-section:fullscreen #law-control {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translate(-50%, -40%) scale(0.92) !important;
+}
+
+.law-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff8e7;
+    white-space: nowrap;
+}
+
+.law-switch input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+#stage #law-control img.law-icon {
+    position: static !important;
+    inset: auto !important;
+    width: 22px !important;
+    height: 22px !important;
+    object-fit: contain !important;
+    flex-shrink: 0;
+    display: block;
+    filter: drop-shadow(0 0 2px rgba(255, 248, 231, 0.45));
+    transition: transform 0.2s ease;
+}
+
+.law-switch:hover img.law-icon {
+    transform: rotate(-8deg) scale(1.06);
+}
+
+.law-toggle-track {
+    position: relative;
+    width: 34px;
+    height: 18px;
+    background: rgba(255, 248, 231, 0.25);
+    border-radius: 999px;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+}
+
+.law-toggle-track::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    background: #fff8e7;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease;
+}
+
+.law-switch input:checked ~ .law-toggle-track {
+    background: #c89b3c;
+}
+
+.law-switch input:checked ~ .law-toggle-track::after {
+    transform: translateX(16px);
+}
+
+.law-info {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.law-info-btn {
+    width: 19px;
+    height: 19px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(232, 185, 73, 0.7);
+    background: transparent;
+    color: #f3c86b;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 0.76rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.law-info-btn:hover,
+.law-info-btn:focus {
+    background: #e8b949;
+    color: #2b1810;
+    outline: none;
+}
+
+.law-tooltip {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-4px);
+    width: 250px;
+    padding: 10px 12px;
+    background: #231712;
+    color: #f7f2e7;
+    border: 1.5px solid #c89b3c;
+    border-radius: 8px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    z-index: 60;
+}
+
+.law-tooltip strong {
+    display: block;
+    color: #f3c86b;
+    margin-bottom: 3px;
+    font-size: 0.83rem;
+}
+
+.law-tooltip p {
+    margin: 0;
+    font-size: 0.8rem;
+    text-align: left;
+    color: #ebe3d3;
+}
+
+.law-info:hover .law-tooltip,
+.law-info:focus-within .law-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
 
 #crowd {
   position: absolute;
