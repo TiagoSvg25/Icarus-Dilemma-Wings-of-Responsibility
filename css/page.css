@@ -400,6 +400,63 @@ html { scroll-behavior: smooth; }
   .developinfo #colab { margin-top: 2rem; }
 }
 
+/* ---------- Return to Fullscreen Button ---------- */
+
+#stage #fullscreen-btn {
+    position: absolute;
+    right: 7%;
+    bottom: 16px;
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    padding: 9px 16px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #2b1810;
+    background: linear-gradient(180deg, #fff8e7 0%, #f1dfb6 100%);
+    border: 2px solid #c89b3c;
+    border-radius: 999px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    /* Escondido antes da experiência começar */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, box-shadow 0.2s ease;
+}
+
+#stage #fullscreen-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* Aparece apenas quando a experiência já começou */
+#stage.experience-started #fullscreen-btn,
+#stage:has(#case-panel.is-open, #city.is-open) #fullscreen-btn {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+#stage #fullscreen-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.52), 0 0 14px rgba(232, 185, 73, 0.45);
+}
+
+/* Esconde automaticamente enquanto já estiver em ecrã inteiro */
+#stage-section:fullscreen #fullscreen-btn {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero::before { animation: none; }

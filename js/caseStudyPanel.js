@@ -5,7 +5,6 @@ const icarusSvg = document.querySelector('.icarus');
 const backBtn = document.getElementById('back-btn');
 
 
-
 let lastIndex = -1;
 
 function renderRandomCaseStudy() {
@@ -23,6 +22,38 @@ function renderRandomCaseStudy() {
 
   document.getElementById("case-title").textContent = selectedCase.title;
   document.getElementById("case-study").textContent = selectedCase.scenario;
+
+  const sourcesContainer = document.getElementById("case-sources");
+
+  if (sourcesContainer) {
+      sourcesContainer.innerHTML = "";
+
+      if (Array.isArray(selectedCase.fonts) && selectedCase.fonts.length > 0) {
+          const label = document.createElement("span");
+          label.className = "sources-label";
+          label.textContent = "Sources:";
+          sourcesContainer.appendChild(label);
+
+          const list = document.createElement("div");
+          list.className = "sources-list";
+
+          selectedCase.fonts.forEach((source) => {
+              const link = document.createElement("a");
+              link.href = source.url;
+              link.textContent = source.title;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.className = "source-link";
+              list.appendChild(link);
+          });
+
+          sourcesContainer.appendChild(list);
+          sourcesContainer.hidden = false;
+      } else {
+          sourcesContainer.hidden = true;
+      }
+  }
+
 }
 
 
@@ -53,3 +84,5 @@ setIcarusMood('happy');
 backBtn.addEventListener("click", async () => {
     getBacktoCaseStudy()
 })
+
+

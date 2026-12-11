@@ -21,6 +21,19 @@ let cityScenario = false;
 const sleepTimeout = ms => new Promise(resolve => setTimeout(resolve, ms));
 let roundsRemaining = 10;
 
+const stage = document.getElementById("stage");
+const fullscreenBtn = document.getElementById("fullscreen-btn");
+
+if (fullscreenBtn && stageSection) {
+    fullscreenBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+            stageSection.requestFullscreen?.().catch((err) => {
+                console.warn("Não foi possível entrar em fullscreen:", err);
+            });
+        }
+    });
+}
+
 function unlockStageLock() {
     if (!stageLock || !stageLockImg || isStageUnlocked) return;
 
@@ -191,11 +204,14 @@ async function callCityScenario(){
         btn.disabled = true;
         cityScenario = false;
 
+        if (document.fullscreenElement) {
+            await document.exitFullscreen();
+        }
+
         const dashboard = document.getElementById("dashboard");
         if (dashboard) dashboard.scrollIntoView({ behavior: "smooth" });
-        return; 
+        return;
     }
-
     curtainsMovement();
 
     callCaseStudyPanel();

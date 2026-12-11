@@ -1,29 +1,19 @@
-#city #flying-icarus,
-#city #flying-icarus.balanced {
-    position: absolute !important;
-    top: auto !important;
-    right: auto !important;
-    left: 50% !important;
-    bottom: 38%;
-    width: 80px !important;
-    height: 80px !important;
+#city #flying-icarus {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: clamp(56px, 5.5%, 110px);
+    aspect-ratio: 446 / 399;
     pointer-events: none;
     z-index: 3;
-    will-change: transform, bottom;
+    will-change: transform;
 }
 
 #city #flying-icarus img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
     display: block;
-}
-
-#city #feathers-layer .falling-feather {
-    position: absolute !important;
-    width: 15px !important;
-    height: 15px !important;
-    object-fit: contain !important;
-    pointer-events: none;
-    will-change: transform, opacity;
 }
