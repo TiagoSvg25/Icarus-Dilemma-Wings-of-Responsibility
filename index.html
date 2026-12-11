@@ -3,10 +3,10 @@
     <head>
         <meta charset="utf-8">
         <title>Icarus Dilemma: Wings of Responsibility</title>
+        <link rel="stylesheet" href="css/icarus.css">
         <link rel="stylesheet" href="css/blog.css">
         <link rel="stylesheet" href="css/caseStudy.css">
         <link rel="stylesheet" href="css/page.css">
-        <link rel="stylesheet" href="css/icarus.css">
         <script src="js/rules.js" defer></script>
         <script src="js/model.js" defer></script>
         <script src="js/caseStudies.js" defer></script>
@@ -178,10 +178,41 @@
                         <img id="city-sun" class="layer" src="assets/city/sun.png" alt="">
 
                         <div id="flying-icarus" class="balanced">
+                            <svg id="icarus-rod" viewBox="0 0 24 600" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <defs>
+                                    <!-- Textura normal da haste teatral (madeira/latão) -->
+                                    <linearGradient id="rod-wood" x1="0" y1="0" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#4e341b"/>
+                                        <stop offset="40%" stop-color="#b5895a"/>
+                                        <stop offset="75%" stop-color="#875d34"/>
+                                        <stop offset="100%" stop-color="#3b2511"/>
+                                    </linearGradient>
+
+                                    <!-- Textura queimada / em brasa ao longo de toda a haste visível -->
+                                    <linearGradient id="rod-burn" x1="12" y1="600" x2="12" y2="340" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#ffae00"/>
+                                        <stop offset="30%" stop-color="#ff2a00"/>
+                                        <stop offset="70%" stop-color="#8a0e0e"/>
+                                        <stop offset="100%" stop-color="#2b120d"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Parte superior da haste (fica presa no topo do palco quando parte) -->
+                                <g id="rod-upper">
+                                    <path d="M9.5 0 H14.5 V445 L12 452 L9.5 443 Z" fill="url(#rod-wood)" class="rod-fill"/>
+                                </g>
+
+                                <!-- Parte inferior da haste (conectada diretamente às costas do Ícaro) -->
+                                <g id="rod-lower">
+                                    <path d="M9.5 443 L12 452 L14.5 445 V596 H9.5 Z" fill="url(#rod-wood)" class="rod-fill"/>
+                                    <!-- Encaixe/pino de articulação no centro do Ícaro -->
+                                    <circle cx="12" cy="596" r="4.5" fill="#d4af37" stroke="#3b2511" stroke-width="1.3"/>
+                                </g>
+                            </svg>
+
                             <img id="icarus-sprite" src="assets/city/Icarus/FlyIcarus1.svg" alt="Icarus">
                         </div>
 
-                        <div id="feathers-layer"></div>
 
                         <div id="back_layer"></div>
                         <div id="middle_layer"></div>
@@ -385,7 +416,7 @@
         <svg class="citizen happy" viewBox="0 0 122 142" fill="none" xmlns="http://www.w3.org/2000/svg">
             <ellipse class="head_shape" cx="65.2307" cy="25.8343" rx="41.1483" ry="25.3343" fill="currentColor" stroke="#030303" stroke-width="3"/>
 
-            <g class="body" fill="white">
+            <g class="citizen-body" fill="white">
                 <path d="M59.8689 50.6827C59.8689 50.6827 65.6666 51.6958 69.4896 50.4116V105.839H59.8689V50.6827Z"/>
                 <rect width="8.44049" height="59.0243" transform="matrix(0.941407 0.337274 -0.74098 0.671527 61.5066 98.6468)"/>
                 <rect width="8.44056" height="59.0247" transform="matrix(0.941404 -0.337281 0.740988 0.671519 59.869 101.494)"/>

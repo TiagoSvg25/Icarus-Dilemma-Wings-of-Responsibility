@@ -528,11 +528,25 @@ a {
   overflow: visible;
 }
 
-
 .citizen .face_happy,
-.citizen .face_sad {
+.citizen .face_sad,
+.citizen .face_neutral {
   display: none;
 }
+
+.citizen.happy .face_happy { display: block; }
+.citizen.sad .face_sad { display: block; }
+.citizen.neutral .face_neutral { display: block; }
+
+.citizen .citizen-body,
+.citizen .citizen-body * {
+  fill: #ffffff;
+  stroke: #030303;
+  stroke-width: 4px;          /* em unidades do viewBox (122 de largura) */
+  stroke-linejoin: round;
+  paint-order: normal;
+}
+
 
 #flying-icarus {
   position: absolute;

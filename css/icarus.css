@@ -1,19 +1,62 @@
-#city #flying-icarus {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: clamp(56px, 5.5%, 110px);
-    aspect-ratio: 446 / 399;
+#city #flying-icarus,
+#city #flying-icarus.balanced {
+    position: absolute !important;
+    top: auto !important;
+    right: auto !important;
+    left: 34%;
+    bottom: 56%;
+    width: 85px !important;
+    height: 85px !important;
+    animation: none !important;
     pointer-events: none;
-    z-index: 3;
-    will-change: transform;
+    z-index: 2;
+    overflow: visible !important;
+    will-change: transform, left, bottom;
 }
 
-#city #flying-icarus img {
+#city #icarus-rod {
     position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: auto;
+    left: 50%;
+    bottom: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 600px;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 1;
+    transition: filter 0.6s ease;
+}
+
+#city #icarus-rod .rod-fill {
+    transition: fill 0.6s ease;
+}
+
+/* Estado de aquecimento perto do Sol */
+#city #flying-icarus.is-heating #icarus-rod .rod-fill,
+#city #flying-icarus.is-burning #icarus-rod .rod-fill {
+    fill: url(#rod-burn);
+}
+
+#city #flying-icarus.is-heating #icarus-rod {
+    filter: drop-shadow(0 0 6px rgba(255, 90, 0, 0.75));
+}
+
+/* Estado crítico de queimadura */
+#city #flying-icarus.is-burning #icarus-rod {
+    filter: drop-shadow(0 0 12px rgba(255, 30, 0, 0.95));
+}
+
+#city #flying-icarus.is-burning #icarus-sprite {
+    filter: sepia(1) saturate(6) hue-rotate(-38deg) brightness(0.82) drop-shadow(0 0 10px rgba(255, 42, 0, 0.85));
+    transition: filter 0.5s ease;
+}
+
+#city #flying-icarus #icarus-sprite {
+    position: relative;
+    z-index: 2;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
     display: block;
+    transition: filter 0.5s ease;
 }
