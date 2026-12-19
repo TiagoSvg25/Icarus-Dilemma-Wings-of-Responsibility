@@ -7,12 +7,14 @@
         <link rel="stylesheet" href="css/blog.css">
         <link rel="stylesheet" href="css/caseStudy.css">
         <link rel="stylesheet" href="css/page.css">
+        <link rel="stylesheet" href="css/library.css">
         <script src="js/rules.js" defer></script>
         <script src="js/model.js" defer></script>
         <script src="js/caseStudies.js" defer></script>
         <script src="js/agentSystems.js" defer></script>
         <script src="js/game.js" defer></script>
         <script src="js/roundResults.js" defer></script>
+        <script src="js/library.js" defer></script>
         <script src="js/cityBuilding.js" defer></script>
         <script src="js/caseStudyPanel.js" defer></script>
         <script src="js/icarusFlight.js" defer></script>
@@ -443,6 +445,27 @@
             </g>
         </svg>
     </template>
+        <section class="library" id="library" aria-labelledby="library-title">
+            <div class="library-box">
+                <header class="library-head">
+                    <h2 id="library-title">Case library</h2>
+                    <p>Every case used in the game, with what happened, the rules that apply and the sources. Search, or filter by topic.</p>
+                </header>
+
+                <div class="library-tools">
+                    <label class="visually-hidden" for="library-search">Search cases, rules or sources</label>
+                    <input id="library-search" type="search" placeholder="Search cases, rules or sources" autocomplete="off">
+                    <div id="library-topics" class="library-topics" role="group" aria-label="Filter by topic"></div>
+                </div>
+
+                <p id="library-count" class="library-count" role="status" aria-live="polite"></p>
+                <div id="library-list" class="library-list"></div>
+                <p id="library-empty" class="library-empty" hidden>
+                    No case matches your search.
+                    <button type="button" id="library-clear">Clear filters</button>
+                </p>
+            </div>
+        </section>
     <footer class="developinfo">
         <section class="acknowledgments">
             <h2 id="greetings">Thank you for playing this blog post!</h2>
@@ -464,4 +487,5 @@
         </ul>
         <p>You can see the code on the following repository: <a>link_Repo</a></p>
     </footer>
+    </body>
 </html>

@@ -105,7 +105,7 @@ async function pickAutonomousId() {
   } catch (e) {
     console.error("Self-choice failed, using fallback:", e);
   }
-  return { id: 1, reasoning: null };   // selects first
+  return { id: SLOTS[0], reasoning: null };   // selects first
 }
 
 async function actAutonomously() {
@@ -333,7 +333,7 @@ async function consultIcarus() {
 
     const feedback = await askGroq(buildJudgeSystem(), `CASE: ${casePrompt} \n Agent Suggestion: ${decision.action} \n ICARUS'S CURRENT TRAITS: ${JSON.stringify(personality)} \n SOCIETY NOW: ${JSON.stringify(society)} \n`)
     
-    recordOptions(feedback?.decision);
+    recordOptions(feedback?.decisions);
 
     currentAction = decision.action;
     console.log(feedback);

@@ -52,15 +52,16 @@
 
   // ---------- rendering ----------
   function render() {
-    const list = roundHistory;
+    const list = typeof roundHistory !== "undefined" ? roundHistory : [];
     const r = list[viewIndex];
+    
     $("dash-body").hidden = !r;
     $("dash-prev").disabled = !r || viewIndex === 0;
     $("dash-next").disabled = !r || viewIndex === list.length - 1;
 
     if (!r) {
-      setText("dash-kicker", "");
-      setText("dash-title", "No rounds yet");
+      setText("dash-kicker", "Round review");
+      setText("dash-title", "No rounds played yet");
       $("dash-dots").replaceChildren();
       return;
     }
@@ -219,6 +220,7 @@
     if (e.key === "ArrowRight") go(viewIndex + 1);
   });
 
+  render();
   window.openDashboard = openDashboard;
   window.refreshDashboard = refreshDashboard;
 })();

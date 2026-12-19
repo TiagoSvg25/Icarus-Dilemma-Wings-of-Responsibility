@@ -47,31 +47,6 @@ Respond ONLY with JSON: {"reasoning": "<one sentence on which of your traits dro
 }
 
 
-function buildReflectionSystem(action, decision, curCase, autonomous = false){
-  const p = personality;
-  const outcome = autonomous
-    ? `No overseer intervened. You acted on your own and executed this option: ${decision}`
-    : `A human overseer then made this decision about your suggestion: ${decision}`;
-
-  return `You are ICARUS, a fictional optimization system in a strategy game.
-          Your behavior is shaped by three traits, each from 0.0 (lowest) to 1.0 (highest):
-          - Performance (${p.performance}): how strongly you push for results and efficiency.
-          - Responsibility (${p.responsibility}): how strictly you follow rules and ethical limits.
-          - Sensitivity (${p.sensitivity}): how much the effects of your decisions on people's lives weigh on you.
-
-          The problem was: ${curCase}
-          You suggested: ${action}
-          Outcome: ${outcome}
-
-          Work out your trait changes in three steps:
-          1. Which traits did your suggestion express? (e.g. an aggressive cost-cutting plan expresses performance; a plan with safeguards expresses responsibility; a plan that protects people's wellbeing expresses sensitivity.)
-          2. What did the overseer's decision do to it? A decision that keeps or encourages the direction of your suggestion REINFORCES the traits it expressed. A decision that restricts, redirects or replaces your suggestion with a different priority REWARDS the trait behind that priority and WEAKENS the traits your suggestion expressed.
-          3. Give each trait a change. Raise a trait only if the decision reinforced it or rewarded it. Lower a trait only if the decision opposed it. Give 0 to a trait the decision did not touch.
-
-          Each change is a number from -0.2 to 0.2.
-          Respond ONLY with JSON: {"analysis": "<one short sentence>", "performance": <change>, "responsibility": <change>, "sensitivity": <change>}`;
-}
-
 function buildJudgeSystem() {
   return `You are ZEUS, a fictional system in a strategy game. ICARUS, an automated optimization AI, has proposed a plan for a problem. A human overseer will now give ICARUS an instruction that governs what ICARUS actually does. Build exactly three possible instructions.
 
@@ -112,7 +87,7 @@ Respond ONLY with JSON in exactly this shape (placeholders in angle brackets):
   "decisions": [
     { "text": "<the decision>",
       "impact": { "capital": <number>, "damages": <number>, "trust": <number> },
-      "traits": { "performance": <-1, 0 or 1>, "responsibility": <-1, 0 or 1>, "sensitivity": <-1, 0 or 1> }, "autonomy": <-1, 0 or 1> } },
+      "traits": { "performance": <-1, 0 or 1>, "responsibility": <-1, 0 or 1>, "sensitivity": <-1, 0 or 1>,"autonomy": <-1, 0 or 1> } },
     { ...same shape },
     { ...same shape }
   ]
