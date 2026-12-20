@@ -278,25 +278,21 @@
         <section class="caseIntro band warm" id="case-intro">
             <h2>The Case: AI-Assisted Military Weapons Development</h2> 
 
-            <div class="case-top">
-                <figure class="case-media">
-                    <img src="assets/images/case_image.jpg" alt="Visual illustration of the AI-assisted military weapons development case">
-                </figure>
-                <div class="case-summary">
-                    <p>
-                        In 2026, Anthropic reported that actors in northern Yemen used Claude Code, its
-                        AI-powered coding assistant, to support software development for three weapons
-                        programs, specifically engineering tasks related to guidance, navigation, and
-                        control systems. While AI coding tools can greatly accelerate development, their
-                        military use raises serious concerns about security, human accountability, and
-                        the limits of safety guardrails. This incident shows how a tool designed to help
-                        developers can be repurposed for activities with potentially devastating
-                        consequences.
-                    </p>
-                    <a href="https://incidentdatabase.ai/cite/1687/" target="_blank" rel="noopener noreferrer">
-                        Read incident report (AIID #1687) →
-                    </a>
-                </div>
+            <div class="case-details case-summary-block">
+                <h3>Summary</h3>
+                <p>
+                    In 2026, Anthropic reported that actors in northern Yemen used Claude Code, its
+                    AI-powered coding assistant, to support software development for three weapons
+                    programs, specifically engineering tasks related to guidance, navigation, and
+                    control systems. While AI coding tools can greatly accelerate development, their
+                    military use raises serious concerns about security, human accountability, and
+                    the limits of safety guardrails. This incident shows how a tool designed to help
+                    developers can be repurposed for activities with potentially devastating
+                    consequences.
+                </p>
+                <a class="case-link" href="https://incidentdatabase.ai/cite/1687/" target="_blank" rel="noopener noreferrer">
+                    Read incident report (AIID #1687) →
+                </a>
             </div>
             <p class="case-goal">
                 <strong>Icaru's single goal in this case:</strong>
@@ -591,7 +587,12 @@
                     <img id="stage-lock-img" src="assets/icons/Lock.png" alt="Locked">
                 </div>
                 <button id="curtain-btn" disabled>Start Experience</button>
-
+                <button id="fullscreen-btn" type="button" aria-label="Return to fullscreen">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                    </svg>
+                    <span>Return to Fullscreen</span>
+                </button>
                 <div id="law-control" class="law-control">
                     <label class="law-switch" for="law_toggle">
                         <input type="checkbox" id="law_toggle">
@@ -701,7 +702,7 @@
             </g>
         </svg>
     </template>
-        <section class="library" id="library" aria-labelledby="library-title">
+    <section class="library" id="library" aria-labelledby="library-title">
             <div class="library-box">
                 <header class="library-head">
                     <h2 id="library-title">Case library</h2>
@@ -722,6 +723,60 @@
                 </p>
             </div>
         </section>
+        <section class="docs-section band" id="documents">
+        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden;">
+            <symbol id="icon-pdf" viewBox="0 0 40 48" fill="none">
+                <path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#ffffff" stroke="#14283d" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M26 2v8a2 2 0 0 0 2 2h8Z" fill="#dce7f3" stroke="#14283d" stroke-width="2" stroke-linejoin="round"/>
+                <rect x="7" y="21" width="26" height="12" rx="2.5" fill="#8b2626"/>
+                <text x="20" y="30" text-anchor="middle" fill="#ffffff" font-family="Roboto, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.06em">PDF</text>
+                <line x1="10" y1="39" x2="30" y2="39" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+            </symbol>
+        </svg>
+
+        <h2>Documents &amp; Research</h2>
+        <p class="docs-lead">
+            Click any document below to view the presentation, case studies, ethics analyses, and regulatory references compiled for the project.
+        </p>
+
+        <div class="docs-grid">
+            <a class="doc-item" href="docs/Builders%20of%20Wings%20(Presentation).pdf" target="_blank" rel="noopener noreferrer">
+                <svg class="doc-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg>
+                <span class="doc-tag">Presentation</span>
+                <span class="doc-name">Builders of Wings</span>
+            </a>
+
+            <a class="doc-item" href="docs/Icarus_CaseStudies_1.pdf" target="_blank" rel="noopener noreferrer">
+                <svg class="doc-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg>
+                <span class="doc-tag">Case Studies</span>
+                <span class="doc-name">Case Studies — Part 1</span>
+            </a>
+
+            <a class="doc-item" href="docs/Icarus_CaseStudies_2.pdf" target="_blank" rel="noopener noreferrer">
+                <svg class="doc-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg>
+                <span class="doc-tag">Case Studies</span>
+                <span class="doc-name">Case Studies — Part 2</span>
+            </a>
+
+            <a class="doc-item" href="docs/Icarus_Ethics_1.pdf" target="_blank" rel="noopener noreferrer">
+                <svg class="doc-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg>
+                <span class="doc-tag">Ethics</span>
+                <span class="doc-name">Ethics Analysis — Part 1</span>
+            </a>
+
+            <a class="doc-item" href="docs/Icarus_Ethics_2.docx.pdf" target="_blank" rel="noopener noreferrer">
+                <svg class="doc-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg>
+                <span class="doc-tag">Ethics</span>
+                <span class="doc-name">Ethics Analysis — Part 2</span>
+            </a>
+
+            <a class="doc-item" href="docs/Regulations.pdf" target="_blank" rel="noopener noreferrer">
+                <svg class="doc-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg>
+                <span class="doc-tag">Regulations</span>
+                <span class="doc-name">AI Regulations</span>
+            </a>
+        </div>
+    </section>
     <footer class="developinfo">
         <section class="acknowledgments">
             <h2 id="greetings">Thank you for playing this blog post!</h2>

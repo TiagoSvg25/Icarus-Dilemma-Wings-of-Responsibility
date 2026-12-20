@@ -380,7 +380,7 @@ section[hidden],
 
 .library {
   margin-top: 0;
-  padding: 2rem var(--lib-edge) clamp(3.5rem, 7vw, 6rem);
+  padding: 2rem var(--lib-edge) 1rem;
 }
 
 .results {
@@ -391,4 +391,17 @@ section[hidden],
 }
 .case-studies {
   background: var(--pg-sky-soft, #eaf1f8);
+}
+
+section.docs-section.band {
+  background: var(--pg-sky-soft, #eaf1f8);
+  padding-top: 3rem;
+}
+
+.docs-section a.doc-item {
+  background: #ffffff;
+}
+
+.docs-section a.doc-item:hover {
+  background: #f4f8fc;
 }

@@ -6,12 +6,12 @@ const casePanel = document.getElementById("case-panel");
 const keyInput = document.getElementById("key");
 const saveKeyBtn = document.getElementById("save-key-btn");
 const keyStatus = document.getElementById("key-status");
-const stageSection = document.getElementById("stage-section") || btn.closest("section");
 const LOCK_ASSETS = {
     "locked" : "assets/icons/Lock.png",
     "unlocked" : "assets/icons/Unlock.png" 
 }
-
+const stageSection = document.getElementById("stage-section");
+const fullscreenBtn = document.getElementById("fullscreen-btn");
 const lawControl = document.getElementById("law-control");
 const stageLock = document.getElementById("stage-lock")
 const stageLockImg = document.getElementById("stage-lock-img")
@@ -21,18 +21,23 @@ let cityScenario = false;
 const sleepTimeout = ms => new Promise(resolve => setTimeout(resolve, ms));
 let roundsRemaining = 10;
 
-const stage = document.getElementById("stage");
-const fullscreenBtn = document.getElementById("fullscreen-btn");
 
-if (fullscreenBtn && stageSection) {
-    fullscreenBtn.addEventListener("click", () => {
-        if (!document.fullscreenElement) {
-            stageSection.requestFullscreen?.().catch((err) => {
-                console.warn("Não foi possível entrar em fullscreen:", err);
-            });
+if (stageSection && fullscreenBtn) {
+  fullscreenBtn.addEventListener("click", async () => {
+    try {
+      if (!document.fullscreenElement) {
+        if (stageSection.requestFullscreen) {
+          await stageSection.requestFullscreen();
+        } else if (stageSection.webkitRequestFullscreen) {
+          stageSection.webkitRequestFullscreen();
         }
-    });
+      }
+    } catch (err) {
+      console.error("Failed to enter fullscreen:", err);
+    }
+  });
 }
+
 
 function unlockStageLock() {
     if (!stageLock || !stageLockImg || isStageUnlocked) return;
