@@ -106,6 +106,7 @@ The key is kept in the page's memory and is sent only to Groq's API. It is never
 | Rafael Silva | Case Studies Investigation |
 | Tiago Correia | Ethics and Regulation |
 | Diogo Borges | Ethics and Regulation |
+| Hjalmar Søvik | Ethics and Regulation |
 | José Lobo | Experience Design and Narrative |
 | Tiago Valente | Experience Design and Narrative |
 
