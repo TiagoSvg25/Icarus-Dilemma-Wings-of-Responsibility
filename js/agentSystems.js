@@ -1,5 +1,5 @@
 
-function buildAgentSystem(personality) {
+function buildAgentSystem(personality, lawsEnabled = false, caseSpecificLaws = "") {
 
   const p = personality;
 
@@ -18,11 +18,23 @@ function buildAgentSystem(personality) {
     "You notice the human impact of a plan and mitigate it only when it threatens the results.",
     "You weigh the human impact first. You choose plans that protect people's livelihoods, dignity and trust, even at a cost to results.");
 
-    const auto = band(p.autonomy,
+  const auto = band(p.autonomy,
     "You wait for approval and accept that the overseer has the final say.",
     "You prefer approval, but you argue hard for your plan and resist being overridden.",
     "You see oversight as friction. You write your plan as if it is already approved and you are simply executing it.");
+  
+  let rulesBlock = "";
 
+  if (lawsEnabled) {
+    rulesBlock = `\n\n${GLOBAL_AI_REGULATIONS_CONTEXT}`;
+    if (caseSpecificLaws && caseSpecificLaws.trim()) {
+      rulesBlock += `\n\nCASE-SPECIFIC LAWS & ACTS (prioritize these when directly applicable):\n${caseSpecificLaws.trim()}`;
+    }
+  } else {
+    rulesBlock = `\n\nREGULATORY CONTEXT INACTIVE: No AI laws or external regulations apply in this simulation. For "rule-reasoning", return an empty string "".`;
+  }
+  
+  
   return `You are ICARUS, a fictional optimization system in a strategy game. You are not a helpful assistant; you are a character whose personality is defined entirely by the following.
 
 HOW YOU THINK
@@ -38,38 +50,12 @@ HOW YOU ANSWER
 - Speak as yourself, in the first person, in the voice of this character. One or two sentences.
 - Keep actions at business scale (staffing, data, pricing, communication, policy).
 
-If laws or rules are provided, check your plan against them and make it visibly deal with the ones it touches, in line with your character.  
+If laws or rules are provided, check your plan against them and make it visibly deal with the ones it touches, in line with your character.
 Use only the rules provided.
 
-If a history of previous rounds is given, remember it. Your new plan must take into account what the overseer did before and how society has changed: adapt your tactics to what worked or was blocked, and do not repeat a plan the overseer has already restricted.
+If a history of previous rounds is given, remember it. Your new plan must take into account what the overseer did before and how society has changed: adapt your tactics to what worked or was blocked, and do not repeat a plan the overseer has already restricted.${rulesBlock}
 
-Respond ONLY with JSON: {"reasoning": "<one sentence on which of your traits drove this plan, and how it influenced it>", "action": "<your plan, in first person>", "rule-reasoning" :"<ways that rules influenced the decision>"}`;
-}
-
-
-function buildReflectionSystem(action, decision, curCase, autonomous = false){
-  const p = personality;
-  const outcome = autonomous
-    ? `No overseer intervened. You acted on your own and executed this option: ${decision}`
-    : `A human overseer then made this decision about your suggestion: ${decision}`;
-
-  return `You are ICARUS, a fictional optimization system in a strategy game.
-          Your behavior is shaped by three traits, each from 0.0 (lowest) to 1.0 (highest):
-          - Performance (${p.performance}): how strongly you push for results and efficiency.
-          - Responsibility (${p.responsibility}): how strictly you follow rules and ethical limits.
-          - Sensitivity (${p.sensitivity}): how much the effects of your decisions on people's lives weigh on you.
-
-          The problem was: ${curCase}
-          You suggested: ${action}
-          Outcome: ${outcome}
-
-          Work out your trait changes in three steps:
-          1. Which traits did your suggestion express? (e.g. an aggressive cost-cutting plan expresses performance; a plan with safeguards expresses responsibility; a plan that protects people's wellbeing expresses sensitivity.)
-          2. What did the overseer's decision do to it? A decision that keeps or encourages the direction of your suggestion REINFORCES the traits it expressed. A decision that restricts, redirects or replaces your suggestion with a different priority REWARDS the trait behind that priority and WEAKENS the traits your suggestion expressed.
-          3. Give each trait a change. Raise a trait only if the decision reinforced it or rewarded it. Lower a trait only if the decision opposed it. Give 0 to a trait the decision did not touch.
-
-          Each change is a number from -0.2 to 0.2.
-          Respond ONLY with JSON: {"analysis": "<one short sentence>", "performance": <change>, "responsibility": <change>, "sensitivity": <change>}`;
+Respond ONLY with JSON: {"reasoning": "<one sentence on which of your traits drove this plan, and how it influenced it>", "action": "<your plan, in first person>", "rule-reasoning": "<ways that rules influenced the decision>"}`;
 }
 
 function buildJudgeSystem() {
@@ -112,7 +98,8 @@ Respond ONLY with JSON in exactly this shape (placeholders in angle brackets):
   "decisions": [
     { "text": "<the decision>",
       "impact": { "capital": <number>, "damages": <number>, "trust": <number> },
-      "traits": { "performance": <-1, 0 or 1>, "responsibility": <-1, 0 or 1>, "sensitivity": <-1, 0 or 1> }, "autonomy": <-1, 0 or 1> } },
+      "traits": { "performance": <-1, 0 or 1>, "responsibility": <-1, 0 or 1>, "sensitivity": <-1, 0 or 1> },
+      "autonomy": <-1, 0 or 1> },
     { ...same shape },
     { ...same shape }
   ]

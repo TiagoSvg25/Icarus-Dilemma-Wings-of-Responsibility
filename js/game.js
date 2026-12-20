@@ -105,7 +105,7 @@ async function pickAutonomousId() {
   } catch (e) {
     console.error("Self-choice failed, using fallback:", e);
   }
-  return { id: 1, reasoning: null };   // selects first
+  return { id: SLOTS[0], reasoning: null };  
 }
 
 async function actAutonomously() {
@@ -248,7 +248,7 @@ async function chooseDecision(id, autonomous = false) {
   applyImpact(d.impact);
 
   const success = roundSuccess(round.before.society, society);
-  const encouragement = d.traits?.autonomy ?? d.traits?.performance ?? 0;
+  const encouragement = d.autonomy ?? d.traits?.autonomy ?? d.traits?.performance ?? 0;
   const dA = autonomyChange({ encouragement, success, autonomous });
   round.autonomous = autonomous;
   round.autonomyChange = dA;
@@ -309,12 +309,9 @@ async function consultIcarus() {
   if (!activeCase) return;
 
   const casePrompt = `${activeCase.title}: ${activeCase.scenario}`;
+  const lawsEnabled = lawAware();
+  const caseLaws = lawsEnabled ? buildLawBlock(activeCase) : "";
 
-  let laws = "";
-
-  if (lawAware()){
-    laws = buildLawBlock(activeCase);
-  }
 
   startRound(activeCase);
   isConsulting = true;
@@ -327,13 +324,17 @@ async function consultIcarus() {
 
 
   try {
-    const decision = await askGroq(buildAgentSystem(personality), `CASE: ${casePrompt}\n YOUR GOAL: ${activeCase.goal} \n ${historyBlock(3)}\n${laws}\nDecide your action.`);
+    const decision = await askGroq(
+      buildAgentSystem(personality, lawsEnabled, caseLaws),
+      `CASE: ${casePrompt}\nYOUR GOAL: ${activeCase.goal}\n${historyBlock(3)}\nDecide your action.`
+    );
 
     recordSuggestion(decision);
 
-    const feedback = await askGroq(buildJudgeSystem(), `CASE: ${casePrompt} \n Agent Suggestion: ${decision.action} \n ICARUS'S CURRENT TRAITS: ${JSON.stringify(personality)} \n SOCIETY NOW: ${JSON.stringify(society)} \n`)
-    
-    recordOptions(feedback?.decision);
+    const feedback = await askGroq(
+      buildJudgeSystem(),
+      `CASE: ${casePrompt}\nAgent Suggestion: ${decision.action}\nICARUS'S CURRENT TRAITS: ${JSON.stringify(personality)}\nSOCIETY NOW: ${JSON.stringify(society)}\n`
+    );
 
     currentAction = decision.action;
     console.log(feedback);
@@ -348,7 +349,7 @@ async function consultIcarus() {
     isConsulting = false;
   }
 
-  goAuto = shouldActAutonomously();
+ const goAuto = shouldActAutonomously();
 
   if (goAuto) await actAutonomously();
   console.log(roundHistory);
