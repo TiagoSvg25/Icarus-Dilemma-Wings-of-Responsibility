@@ -12,7 +12,6 @@
   box-sizing: border-box;
   color: #2b241d;
   z-index: 2;
-  /* Gradiente suave de ciclorama teatral em vez de azul chapado */
   background: radial-gradient(circle at center, #c8def5 0%, #9dbbe0 100%);
   box-shadow: inset 0 12px 28px rgba(18, 28, 42, 0.25);
   font-family: Georgia, 'Times New Roman', serif;
@@ -128,6 +127,7 @@
 }
 
 /* ------------------------------------ */
+
 /* ------------- Part II -------------- */
 
 #case-decision {

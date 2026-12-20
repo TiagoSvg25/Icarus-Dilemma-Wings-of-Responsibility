@@ -72,7 +72,6 @@ function stopPuppetMotion() {
     }
 }
 
-// Orienta o boneco no pino da haste sempre na direção do Sol
 function aimIcarusAtSun(icarusBox, icarusSprite) {
     const sun = document.getElementById("city-sun");
     if (!sun || !icarusBox || !icarusSprite) return;
@@ -96,7 +95,6 @@ function aimIcarusAtSun(icarusBox, icarusSprite) {
     });
 }
 
-// Deslize horizontal simples de teatro de marionetas
 function startPuppetTrack() {
     const icarusBox = document.getElementById("flying-icarus");
     const icarusSprite = document.getElementById("icarus-sprite");
@@ -123,7 +121,6 @@ function startPuppetTrack() {
     glideTrack();
 }
 
-// Cenário 1: Haste estica demasiado para baixo -> parte-se e a ponta inferior cai com o Ícaro
 function triggerRodSnapCollapse(onCollapseComplete) {
     if (hasIcarusCollapsed) return;
     hasIcarusCollapsed = true;
@@ -142,7 +139,6 @@ function triggerRodSnapCollapse(onCollapseComplete) {
         }
     });
 
-    // Treme sob tensão antes de partir
     tl.to(icarusBox, {
         x: -4,
         duration: 0.06,
@@ -150,14 +146,12 @@ function triggerRodSnapCollapse(onCollapseComplete) {
         yoyo: true,
         clearProps: "x"
     })
-    // A parte superior fica pendurada no topo do palco a baloiçar ligeiramente
     .to("#rod-upper", {
         rotation: -9,
         transformOrigin: "12px 0px",
         duration: 0.6,
         ease: "power2.out"
     }, "snap")
-    // A ponta partida inclina-se e cai presa às costas do Ícaro
     .to("#rod-lower", {
         rotation: 36,
         transformOrigin: "12px 596px",
@@ -169,7 +163,6 @@ function triggerRodSnapCollapse(onCollapseComplete) {
         duration: 0.45,
         ease: "power2.in"
     }, "snap")
-    // Queda por trás dos edifícios
     .to(icarusBox, {
         bottom: "-35%",
         duration: 1.5,
@@ -177,7 +170,6 @@ function triggerRodSnapCollapse(onCollapseComplete) {
     }, "-=0.1");
 }
 
-// Cenário 2: Haste muito alta junto ao Sol -> fica em brasa, destrói a cidade e cede
 function triggerRodBurnCollapse(onCollapseComplete) {
     if (hasIcarusCollapsed) return;
     hasIcarusCollapsed = true;
@@ -190,7 +182,6 @@ function triggerRodBurnCollapse(onCollapseComplete) {
     icarusBox.classList.remove("is-heating");
     icarusBox.classList.add("is-burning");
 
-    // Destrói todos os edifícios da cidade
     if (typeof updateCityBuilding === "function") {
         updateCityBuilding(0, 1.0);
     }
@@ -247,7 +238,6 @@ function updateIcarusFlight(personality, society, onCollapseComplete) {
     const willBurn = targetHeight >= HIGH_BURN_HEIGHT || damages >= COLLAPSE_DAMAGES;
     const willSnap = targetHeight <= LOW_SNAP_HEIGHT;
 
-    // Atualiza o estado visual da haste (normal vs aquecida)
     if (targetHeight >= HIGH_WARNING_HEIGHT || willBurn) {
         icarusBox.classList.add("is-heating");
     } else {
@@ -260,7 +250,6 @@ function updateIcarusFlight(personality, society, onCollapseComplete) {
         startPuppetTrack();
     }
 
-    // Tremor leve de aviso quando está quase a partir em baixo
     if (strainTween) {
         strainTween.kill();
         strainTween = null;

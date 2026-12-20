@@ -1,25 +1,19 @@
-/* page.css: visual layer for everything EXCEPT the game.
-   Load after blog.css and caseStudy.css. It never targets .game, #stage, #scene,
-   #case-panel, the curtains, the citizens, .ai-box, #decisions or the dashboard internals. */
-
 :root {
-  --pg-sky: #b6cfea;          /* same sky blue the game panel uses */
+  --pg-sky: #b6cfea;          
   --pg-sky-soft: #eaf1f8;
-  --pg-ink: #14283d;          /* deep navy for text and the footer */
+  --pg-ink: #14283d;          
   --pg-ink-soft: #3a4d61;
-  --pg-sun: #f2b84b;          /* sun gold, the accent */
-  --pg-wax: #fbefcf;          /* pale wax, for the one warm band */
-  --pg-oxblood: #8b2626;      /* same red as the game's note edge */
+  --pg-sun: #f2b84b;          
+  --pg-wax: #fbefcf;         
+  --pg-oxblood: #8b2626;      
   --pg-line: rgba(20, 40, 61, 0.16);
 }
 
 html { scroll-behavior: smooth; }
 
-/* ---------- shared band layout ----------
-   The title floats left. A block that starts beside the title stays whole in the
-   right-hand column; a block that starts below the title uses the full width. */
+/* ---------- shared band layout ---------- */
 .band {
-  --band-width: 56rem;                                     /* widest line length; lower it for shorter lines */
+  --band-width: 56rem;                                   
   --edge: max(1.25rem, calc((100% + 2 * var(--spaceHorizontal) - var(--band-width)) / 2));
   display: flow-root;
   padding-left: var(--edge);
@@ -75,7 +69,6 @@ html { scroll-behavior: smooth; }
 }
 .hero > * { grid-column: content; position: relative; z-index: 1; }
 
-/* the sun: the one memorable thing on the page */
 .hero::before {
   content: "";
   position: absolute;
@@ -93,7 +86,6 @@ html { scroll-behavior: smooth; }
   to   { transform: none; opacity: 1; }
 }
 
-/* altitude ruler in the left gutter */
 .hero::after {
   content: "";
   position: absolute;
@@ -199,7 +191,6 @@ html { scroll-behavior: smooth; }
   color: var(--pg-ink);
 }
 
-/* The four traits match the round-review chart colours */
 .experienceIdea > ul.traits-list > li:nth-child(1)::before { background: #c8553d; }
 .experienceIdea > ul.traits-list > li:nth-child(2)::before { background: #2f5d8a; }
 .experienceIdea > ul.traits-list > li:nth-child(3)::before { background: #2e8b78; }
@@ -433,7 +424,6 @@ html { scroll-behavior: smooth; }
   }
 }
 
-/* Lista dos três programas (alinhada com o estilo editorial do resto da página) */
 .caseIntro .case-programs {
   list-style: none;
   margin: 0.75rem 0 1.4rem;
@@ -465,7 +455,6 @@ html { scroll-behavior: smooth; }
   text-align: left;
 }
 
-/* Subtítulo da ligação ao projeto */
 .caseIntro .case-details h4 {
   margin: 1.5rem 0 0.55rem;
   font-family: "Playfair Display", serif;
@@ -476,7 +465,6 @@ html { scroll-behavior: smooth; }
   text-align: left;
 }
 
-/* Tabela de workstreams (estilo relatório, sem caixas pesadas) */
 .caseIntro .case-table-wrap {
   margin: 1.5rem 0 1.75rem;
   width: 100%;
@@ -536,7 +524,6 @@ html { scroll-behavior: smooth; }
   color: var(--pg-ink, #14283d);
 }
 
-/* Figuras editoriais (Experience Overview & How to Play) */
 .editorial-figure {
   margin: 1.75rem 0 2rem;
   width: 100%;
@@ -555,7 +542,6 @@ html { scroll-behavior: smooth; }
   color: var(--pg-ink, #14283d);
 }
 
-/* Cidade: intacta vs. destruída */
 .city-compare-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -572,7 +558,6 @@ html { scroll-behavior: smooth; }
 
 .city-frame img {
   display: block;
-  /* Desloca 4px à esquerda para esconder a linha azul fina na margem dos PNGs */
   width: calc(100% + 4px);
   max-width: none;
   margin-left: -4px;
@@ -594,7 +579,6 @@ html { scroll-behavior: smooth; }
   border-top: 1px solid var(--pg-line, #d5dde5);
 }
 
-/* Print do palco de decisão */
 .stage-frame {
   overflow: hidden;
   border: 1px solid var(--pg-line, #d5dde5);
@@ -862,7 +846,8 @@ html { scroll-behavior: smooth; }
 .devbar #go:hover { background: var(--pg-ink); color: #fff; }
 .devbar #out { flex-basis: 100%; margin: 0; font-size: 0.8rem; white-space: pre-wrap; }
 
-/* ---------- results: title left, summary right, round review below at full width ---------- */
+/* ---------- results box ---------- */
+
 .results {
   padding-left: 0;
   padding-right: 0;
@@ -885,9 +870,6 @@ html { scroll-behavior: smooth; }
 }
 .results > p { order: -1; }
 .results > #dashboard { grid-column: head-start / text-end; margin-top: 2rem; margin-bottom: 0; }
-
-/* ---------- final explication ---------- */
-.finalExplication > p:last-of-type { margin-bottom: 0; }
 
 /* ---------- footer ---------- */
 .developinfo {
@@ -1014,7 +996,6 @@ html { scroll-behavior: smooth; }
     border-radius: 999px;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     cursor: pointer;
-    /* Escondido antes da experiência começar */
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -1028,7 +1009,6 @@ html { scroll-behavior: smooth; }
     flex-shrink: 0;
 }
 
-/* Aparece apenas quando a experiência já começou */
 #stage.experience-started #fullscreen-btn,
 #stage:has(#case-panel.is-open, #city.is-open) #fullscreen-btn {
     opacity: 1;
@@ -1042,7 +1022,6 @@ html { scroll-behavior: smooth; }
     box-shadow: 0 12px 26px rgba(0, 0, 0, 0.52), 0 0 14px rgba(232, 185, 73, 0.45);
 }
 
-/* Esconde automaticamente enquanto já estiver em ecrã inteiro */
 #stage-section:fullscreen #fullscreen-btn {
     opacity: 0 !important;
     visibility: hidden !important;

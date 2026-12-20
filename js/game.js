@@ -146,16 +146,16 @@ function startRound(c) {
     lawOn: lawAware(),
     rules: lawSnapshot(c),
     before: { personality: { ...personality }, society: { ...society } },
-    suggestion: null,        // ICARUS's action
+    suggestion: null,        
     reasoning: null,
     ruleReasoning: null,
-    options: [],             // the three decisions ZEUS generated
-    chosen: null,            // the decision the player picked
+    options: [],             
+    chosen: null,            
     autonomous: null,
     autonomyChange: 0,
     autonomyReasoning: null,
-    reflection: null,        // ICARUS's trait changes
-    after: null              // personality and society once the round is over
+    reflection: null,        
+    after: null              
   };
   return round;
 }
@@ -164,7 +164,7 @@ function recordSuggestion(decision) {
   round.suggestion = decision.action;
   round.reasoning = decision.reasoning ?? null;
   round.ruleReasoning = decision["rule-reasoning"] ?? null;
-  currentAction = decision.action;       // keeps your existing variable in sync
+  currentAction = decision.action;       
 }
 
 function recordOptions(decisions) {
@@ -203,8 +203,8 @@ function recentRounds(n = 3) {
 }
 
 function historyBlock(n = 3) {
-  const past = recentRounds(n);                 // from the round store: case, suggestion, decision
-  if (past.length === 0) return "";             // round 1: nothing to add
+  const past = recentRounds(n);                 
+  if (past.length === 0) return "";             
   return `\nHISTORY OF PREVIOUS ROUNDS (oldest first):\n${past.map(r =>
     `- Round ${r.round} (${r.case}): you proposed "${r.icarusProposed}"; the overseer decided "${r.overseerDecided}"`
   ).join("\n")}`;
@@ -257,17 +257,13 @@ async function chooseDecision(id, autonomous = false) {
   try {
     await applyTraits(round.suggestion, d.traits, d.text, caseStudies[currentCase].scenario,autonomous);
   } catch (e) {
-    console.error("Reflection failed:", e);   // the round still gets saved
+    console.error("Reflection failed:", e);   
   } finally {
     finishRound();
   }
 
   document.getElementById("decisions").hidden = true;
   
-  /*if (typeof renderRandomCaseStudy === "function") {
-    renderRandomCaseStudy();
-  }*/
-
   callCityScenario(); 
 }
 
@@ -298,7 +294,7 @@ async function applyTraits(action,traits, decision, caseDescription,autonomous =
 function showAI(text, state = "") {
   const box = document.getElementById("icarus-text");
   box.hidden = false;
-  box.className = "icarus-text " + state;     // "", "loading", or "error"
+  box.className = "icarus-text " + state;     
   document.getElementById("icarus-text").textContent = text;
 };
 

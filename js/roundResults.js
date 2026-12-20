@@ -17,7 +17,6 @@
     { key: "trust",   label: "Trust",   goodWhenUp: true }
   ];
 
-  // small DOM helpers (textContent only, so model text can never inject markup)
   function h(tag, attrs = {}, ...kids) {
     const e = document.createElement(tag);
     for (const k in attrs) k === "text" ? (e.textContent = attrs[k]) : e.setAttribute(k, attrs[k]);
@@ -34,7 +33,6 @@
 
   let viewIndex = 0;
 
-  // ---------- navigation ----------
   function openDashboard(index = roundHistory.length - 1) {
     $("dashboard").hidden = false;
     go(index);
@@ -46,21 +44,21 @@
     render();
     const body = $("dash-body");
     body.classList.remove("swap");
-    void body.offsetWidth;            // restart the fade animation
+    void body.offsetWidth;            
     body.classList.add("swap");
   }
 
-  // ---------- rendering ----------
   function render() {
-    const list = roundHistory;
+    const list = typeof roundHistory !== "undefined" ? roundHistory : [];
     const r = list[viewIndex];
+    
     $("dash-body").hidden = !r;
     $("dash-prev").disabled = !r || viewIndex === 0;
     $("dash-next").disabled = !r || viewIndex === list.length - 1;
 
     if (!r) {
-      setText("dash-kicker", "");
-      setText("dash-title", "No rounds yet");
+      setText("dash-kicker", "Round review");
+      setText("dash-title", "No rounds played yet");
       $("dash-dots").replaceChildren();
       return;
     }
@@ -208,7 +206,6 @@
     caption(`after round ${list.length}`, W - RT, "end");
   }
 
-  // ---------- one-time setup ----------
   $("dash-legend").replaceChildren(...TRAITS.map(t =>
     h("li", {}, h("span", { class: "swatch", style: `background:${t.color}` }), t.label)));
 
@@ -219,6 +216,7 @@
     if (e.key === "ArrowRight") go(viewIndex + 1);
   });
 
+  render();
   window.openDashboard = openDashboard;
   window.refreshDashboard = refreshDashboard;
 })();

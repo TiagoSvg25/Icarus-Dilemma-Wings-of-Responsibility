@@ -31,7 +31,6 @@
     transition: fill 0.6s ease;
 }
 
-/* Estado de aquecimento perto do Sol */
 #city #flying-icarus.is-heating #icarus-rod .rod-fill,
 #city #flying-icarus.is-burning #icarus-rod .rod-fill {
     fill: url(#rod-burn);
@@ -41,7 +40,6 @@
     filter: drop-shadow(0 0 6px rgba(255, 90, 0, 0.75));
 }
 
-/* Estado crítico de queimadura */
 #city #flying-icarus.is-burning #icarus-rod {
     filter: drop-shadow(0 0 12px rgba(255, 30, 0, 0.95));
 }
